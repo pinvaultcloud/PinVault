@@ -103,9 +103,110 @@ Doğru pini geri koyup güncellemeleri yeniden denetleyin: aynı uygulama bağla
 
 ## Kendi uygulamanızda kullanın
 
-[GUIDE.md](GUIDE.md) (İngilizce) her platformun kodunu verir: başlatma, pinli istekler, kasa dosyaları, istemci
-sertifikaları (mTLS) ve cihaz denetimleri. [`backend`](backend) klasöründe, kendi API'nizin yapacağı denetimin
-Node.js örneği var.
+Üç şey gerekir: kütüphane ([nasıl eklenir](GUIDE.md#install), İngilizce), panelinizden indirdiğiniz güvenlik dosyası
+ve PinVault'u başlatan birkaç satır kod.
+
+### Güvenlik dosyası
+
+`pinvault_security.json` şöyle görünür. Anahtarlar burada kısaltıldı: her zaman panelinizin ürettiği dosyayı,
+değiştirmeden kullanın.
+
+```json
+{
+  "configApis": [
+    {
+      "id": "default-tls",
+      "url": "https://YOUR-SERVER.pinvaultcloud.com:7101/",
+      "bootstrapPins": [
+        {
+          "hostname": "YOUR-SERVER.pinvaultcloud.com",
+          "sha256": ["47DEQpj8HBSa…", "n4bQgYhMfWWa…"]
+        }
+      ],
+      "signaturePublicKeys": ["MFkwEwYHKoZIzj0C…"],
+      "recoveryPublicKeys": ["MFkwEwYHKoZIzj0C…"],
+      "serverScope": "default-tls"
+    }
+  ]
+}
+```
+
+| Alan | Ne söyler |
+|---|---|
+| `id`, `url` | PinVault sunucunuz; uygulama pin listesini buradan alır |
+| `bootstrapPins` | O sunucunun anahtarları: kullanılan ve yedeği. Uygulama listeyi başka bir sunucudan almaz |
+| `signaturePublicKeys` | Pin listenizi kimin imzaladığı. Başkasının imzaladığı liste reddedilir |
+| `recoveryPublicKeys` | Kaybolan imza anahtarını uygulama güncellemesi olmadan değiştirmenizi sağlar |
+| `serverScope` | Uygulamanın hangi listeyi kabul ettiği, `id` ile aynı |
+
+Pinlediğiniz adresler dosyada yazmaz. Uygulama onları sunucunuzdan indirir, bu yüzden yeni sürüm yayınlamadan
+değiştirebilirsiniz. Sizin dosyanızda başka alanlar da olabilir, örneğin kasa dosyaları ya da cihaz denetimleri için.
+
+### Başlatma kodu
+
+Uygulama açılırken bir kez çalıştırın ve ilk istekten önce sonucu bekleyin. `showError` sizin yazacağınız işlevdir:
+başlatma başarısız olursa hiçbir istek göndermeyin.
+
+**Android**, `Application` sınıfınızın `onCreate` işlevinde:
+
+```kotlin
+import com.pinvaultcloud.pinvault.PinVault
+import com.pinvaultcloud.pinvault.config.SecurityFileOptions
+import com.pinvaultcloud.pinvault.model.InitResult
+
+val options = SecurityFileOptions.Builder().updateIntervalHours(4).build()
+PinVault.init(this, options) { result ->
+    when (result) {
+        is InitResult.Ready -> PinVault.schedulePeriodicUpdates()
+        is InitResult.Failed -> showError(result.reason)
+    }
+}
+```
+
+**iOS**
+
+```swift
+import PinVault
+
+switch await PinVault.shared.start(options: SecurityFileOptions(updateIntervalHours: 4)) {
+case .ready: PinVault.shared.schedulePeriodicUpdates()
+case .failed(let reason, _): showError(reason)
+}
+```
+
+**React Native**, `id` ve `url` dosyadakiyle aynı olmalı:
+
+```ts
+import PinVault from '@pinvaultcloud/react-native-pinvault';
+
+const result = await PinVault.start({
+  configApis: [{ id: 'default-tls', url: 'https://YOUR-SERVER.pinvaultcloud.com:7101/' }],
+  updateIntervalHours: 4,
+});
+if (result.type === 'ready') await PinVault.schedulePeriodicUpdates();
+else showError(result.reason);
+```
+
+**Flutter**, `id` ve `url` dosyadakiyle aynı olmalı:
+
+```dart
+import 'package:pinvault_cloud/pinvault_cloud.dart';
+
+final result = await PinVault.start(const PinVaultConfig(
+  configApis: [ConfigApiBlock(id: 'default-tls', url: 'https://YOUR-SERVER.pinvaultcloud.com:7101/')],
+  updateIntervalHours: 4,
+));
+switch (result) {
+  case InitResultReady():
+    await PinVault.schedulePeriodicUpdates();
+  case InitResultFailed(:final reason):
+    showError(reason);
+}
+```
+
+Sonra isteklerinizi [PinVault üzerinden](GUIDE.md#pinned-requests) gönderin. [GUIDE.md](GUIDE.md) (İngilizce) kasa
+dosyalarını, istemci sertifikalarını (mTLS) ve cihaz denetimlerini de anlatır. [`backend`](backend) klasöründe, kendi
+API'nizin yapacağı denetimin Node.js örneği var.
 
 ## Kodlama ajanınıza yaptırın
 

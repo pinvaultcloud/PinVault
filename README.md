@@ -99,8 +99,109 @@ the right pin back and check for updates again: the same app connects.
 
 ## Use it in your own app
 
-[GUIDE.md](GUIDE.md) has the code for each platform: starting, pinned requests, vault files, client certificates
-(mTLS) and device checks. [`backend`](backend) holds the matching check for your own API, in Node.js.
+Three things: the library ([how to add it](GUIDE.md#install)), the security file from your panel, and a few lines
+that start PinVault.
+
+### The security file
+
+`pinvault_security.json` looks like this. The keys are shortened here: always use the file your panel makes, unchanged.
+
+```json
+{
+  "configApis": [
+    {
+      "id": "default-tls",
+      "url": "https://YOUR-SERVER.pinvaultcloud.com:7101/",
+      "bootstrapPins": [
+        {
+          "hostname": "YOUR-SERVER.pinvaultcloud.com",
+          "sha256": ["47DEQpj8HBSa…", "n4bQgYhMfWWa…"]
+        }
+      ],
+      "signaturePublicKeys": ["MFkwEwYHKoZIzj0C…"],
+      "recoveryPublicKeys": ["MFkwEwYHKoZIzj0C…"],
+      "serverScope": "default-tls"
+    }
+  ]
+}
+```
+
+| Field | What it says |
+|---|---|
+| `id`, `url` | Your PinVault server, where the app gets its pin list |
+| `bootstrapPins` | The keys of that server: the one in use and a backup. The app takes its list from no other server |
+| `signaturePublicKeys` | Who signs your pin list. A list signed by anyone else is refused |
+| `recoveryPublicKeys` | Lets you replace a lost signing key without an app update |
+| `serverScope` | Which list the app accepts, the same as `id` |
+
+The addresses you pin are not in the file. The app downloads them from your server, so you can change them without a
+new release. Your file can have more fields, for example for vault files or device checks.
+
+### The start-up code
+
+Run it once, when the app starts, and wait for the result before your first request. `showError` is yours: when the
+start fails, send nothing.
+
+**Android**, in the `onCreate` of your `Application` class:
+
+```kotlin
+import com.pinvaultcloud.pinvault.PinVault
+import com.pinvaultcloud.pinvault.config.SecurityFileOptions
+import com.pinvaultcloud.pinvault.model.InitResult
+
+val options = SecurityFileOptions.Builder().updateIntervalHours(4).build()
+PinVault.init(this, options) { result ->
+    when (result) {
+        is InitResult.Ready -> PinVault.schedulePeriodicUpdates()
+        is InitResult.Failed -> showError(result.reason)
+    }
+}
+```
+
+**iOS**
+
+```swift
+import PinVault
+
+switch await PinVault.shared.start(options: SecurityFileOptions(updateIntervalHours: 4)) {
+case .ready: PinVault.shared.schedulePeriodicUpdates()
+case .failed(let reason, _): showError(reason)
+}
+```
+
+**React Native**, with `id` and `url` exactly as in the file:
+
+```ts
+import PinVault from '@pinvaultcloud/react-native-pinvault';
+
+const result = await PinVault.start({
+  configApis: [{ id: 'default-tls', url: 'https://YOUR-SERVER.pinvaultcloud.com:7101/' }],
+  updateIntervalHours: 4,
+});
+if (result.type === 'ready') await PinVault.schedulePeriodicUpdates();
+else showError(result.reason);
+```
+
+**Flutter**, with `id` and `url` exactly as in the file:
+
+```dart
+import 'package:pinvault_cloud/pinvault_cloud.dart';
+
+final result = await PinVault.start(const PinVaultConfig(
+  configApis: [ConfigApiBlock(id: 'default-tls', url: 'https://YOUR-SERVER.pinvaultcloud.com:7101/')],
+  updateIntervalHours: 4,
+));
+switch (result) {
+  case InitResultReady():
+    await PinVault.schedulePeriodicUpdates();
+  case InitResultFailed(:final reason):
+    showError(reason);
+}
+```
+
+Next, send your requests [through PinVault](GUIDE.md#pinned-requests). [GUIDE.md](GUIDE.md) also covers vault files,
+client certificates (mTLS) and device checks. [`backend`](backend) holds the matching check for your own API, in
+Node.js.
 
 ## Let your coding agent do it
 
