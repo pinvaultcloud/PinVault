@@ -1,7 +1,8 @@
 # PinVault in your own app
 
 The [samples](README.md) are the shortest working apps. This page has the same calls, ready to copy, and the
-parts the samples leave out.
+parts the samples leave out. A coding agent can do this work with your server's own values over MCP: see
+[Let your coding agent do it](README.md#let-your-coding-agent-do-it).
 
 ## Install
 

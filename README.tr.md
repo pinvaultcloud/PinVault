@@ -107,6 +107,25 @@ Doğru pini geri koyup güncellemeleri yeniden denetleyin: aynı uygulama bağla
 sertifikaları (mTLS) ve cihaz denetimleri. [`backend`](backend) klasöründe, kendi API'nizin yapacağı denetimin
 Node.js örneği var.
 
+## Kodlama ajanınıza yaptırın
+
+Her PinVault Cloud sunucusu MCP konuşur. Claude Code ya da MCP kullanan başka bir ajan, kütüphaneyi uygulamanıza
+eklerken gerekeni sunucunuzdan okuyabilir: pinli adresleriniz, sertifikaların bitiş tarihleri, `pinvault_security.json`
+ve platformunuzun başlangıç kodu. Pinlerinizi ve ayarlarınızı değiştiremez.
+
+1. [pinvaultcloud.com](https://pinvaultcloud.com) adresinde sağ üstteki hesap menüsünden **Güvenlik** sayfasını açın. **Kodlama ajanları için MCP** bölümünde **MCP'yi aç** düğmesine basın. Bunu yalnızca hesabın sahibi yapabilir.
+2. Sayfa artık sunucunuzun MCP adresini ve Claude Code komutunu gösterir. Komutu bilgisayarınızda çalıştırın:
+
+   ```bash
+   claude mcp add --transport http pinvault https://panel.<sunucunuz>.pinvaultcloud.com/mcp
+   ```
+
+3. Claude Code'da `/mcp` yazın, **pinvault**'u seçip giriş yapın. Tarayıcınızda PinVault Cloud açılır ve ajanın sunucunuzu okumasına izin verip vermediğinizi sorar.
+4. Ne istediğinizi yazın, örneğin: "Bu uygulamaya PinVault'u ekle. pinvault MCP sunucusunu kullan."
+
+Diğer ajanlar da aynı adresi kullanır. Bir ajanın erişimini aynı sayfadan bitirebilirsiniz. Hangi ajanın neyi ne
+zaman okuduğunu panelinizin **Denetim kaydı** sayfası gösterir.
+
 ## Lisans
 
 Bu depodaki kod ve metinler [MIT lisansı](LICENSE) altındadır. Örneklerin indirdiği PinVault kütüphanesi

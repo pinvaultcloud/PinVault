@@ -102,6 +102,25 @@ the right pin back and check for updates again: the same app connects.
 [GUIDE.md](GUIDE.md) has the code for each platform: starting, pinned requests, vault files, client certificates
 (mTLS) and device checks. [`backend`](backend) holds the matching check for your own API, in Node.js.
 
+## Let your coding agent do it
+
+Every PinVault Cloud server speaks MCP. Claude Code, or another agent that does, can read what your app needs while
+it adds the library: your pinned addresses, when their certificates end, `pinvault_security.json` and the start-up
+code for your platform. It cannot change your pins or settings.
+
+1. On [pinvaultcloud.com](https://pinvaultcloud.com), open the account menu at the top right, then **Security**. Under **MCP for coding agents** press **Turn on the MCP**. Only the owner of the account can do this.
+2. The page now shows your server's MCP address and the command for Claude Code. Run it on your computer:
+
+   ```bash
+   claude mcp add --transport http pinvault https://panel.<your-server>.pinvaultcloud.com/mcp
+   ```
+
+3. In Claude Code type `/mcp`, choose **pinvault** and sign in. Your browser opens PinVault Cloud, which asks whether the agent may read your server.
+4. Ask for what you want, for example: "Add PinVault to this app. Use the pinvault MCP server."
+
+Other agents take the same address. You can end an agent's access on the same page. The **Audit log** page of your
+panel shows what each agent read and when.
+
 ## License
 
 The code and texts in this repository are under the [MIT license](LICENSE). The PinVault library that the
