@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PinVault Sample</string>
+    <string name="starting">Starting…</string>
+    <string name="ready">Ready. Pin list version %1$d.</string>
+    <string name="start_failed">PinVault did not start:\n%1$s</string>
+    <string name="retry">Start again</string>
+    <string name="request">Send a pinned request</string>
+    <string name="update">Check for updates</string>
+    <string name="file_button">Read the vault file</string>
+    <string name="updated">Updated to version %1$d.</string>
+    <string name="current">Up to date (version %1$d).</string>
+    <string name="file">Version %1$d:\n%2$s</string>
+    <string name="refused">Refused: %1$s\n%2$s</string>
+</resources>

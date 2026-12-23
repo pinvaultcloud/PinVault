@@ -1,0 +1,18 @@
+# Your server's file. It holds no secret, but it belongs to one server and one app.
+pinvault_security.json
+
+.DS_Store
+build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+.cxx/
+xcuserdata/
+DerivedData/
+.build/
+node_modules/
+Pods/
+.dart_tool/
+.flutter-plugins-dependencies
