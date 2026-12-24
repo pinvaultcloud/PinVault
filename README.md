@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://pinvaultcloud.com"><img src=".github/assets/banner-en.png" alt="PinVault Cloud: certificate pinning without waiting for the store"></a>
+</p>
+
 # PinVault Cloud samples
 
 [![Android](https://img.shields.io/maven-central/v/com.pinvaultcloud/pinvault?label=Android&logo=android&logoColor=white&color=0a6372)](https://central.sonatype.com/artifact/com.pinvaultcloud/pinvault)
@@ -5,103 +9,49 @@
 [![React Native](https://img.shields.io/npm/v/@pinvaultcloud/react-native-pinvault?label=React%20Native&logo=react&logoColor=white&color=0a6372)](https://www.npmjs.com/package/@pinvaultcloud/react-native-pinvault)
 [![Flutter](https://img.shields.io/pub/v/pinvault_cloud?label=Flutter&logo=flutter&logoColor=white&color=0a6372)](https://pub.dev/packages/pinvault_cloud)
 
-[Türkçe](README.tr.md)
+[Website](https://pinvaultcloud.com) · [Quick start](#quick-start) · [Samples](#samples) · [Guide](GUIDE.md) · [Releases](https://github.com/pinvaultcloud/PinVault/releases) · [Türkçe](README.tr.md)
 
-[PinVault Cloud](https://pinvaultcloud.com) keeps the certificate pins of your mobile app on a server of
-your own. Your app accepts only the server keys you listed, and when a certificate changes you update the
-list in your panel instead of shipping a new version of the app.
+[PinVault Cloud](https://pinvaultcloud.com) keeps the certificate pins of your mobile app on a server of your own. Your app accepts only
+the server keys you listed. When a certificate changes, you update the list in your panel instead of shipping a new
+version of the app.
 
-This repository holds four small apps that show it at work. Copy whatever you need into your own app.
+This repository has four working apps, one for each platform, and the [guide](GUIDE.md) to the library.
 
-| Folder | App | Needs |
+## How it works
+
+![You change a pin in your panel, your PinVault server signs the new list, your app checks the signature and accepts your API only if its key is on the list](.github/assets/how-it-works-en.png)
+
+Your app's requests go straight to your own API. PinVault Cloud delivers the list of keys; your traffic does not pass
+through it. An expired, replayed or changed list is refused, and without a valid list the app sends nothing.
+
+## Samples
+
+![The Android, iOS, React Native and Flutter samples](.github/assets/samples.png)
+
+| Sample | Language | Needs |
 |---|---|---|
-| [`android`](android) | Kotlin | Android Studio, JDK 17, Android 7.0 (API 24) or later |
-| [`ios`](ios) | Swift, SwiftUI | Xcode 27 or later, iOS 16 or later |
-| [`react-native`](react-native) | TypeScript | Node 22.11 or later, React Native 0.87 |
-| [`flutter`](flutter) | Dart | Flutter 3.44 or later |
+| [Android](android#readme) | Kotlin | Android Studio, JDK 17, Android 7.0 (API 24) or later |
+| [iOS](ios#readme) | Swift, SwiftUI | Xcode 27 or later, iOS 16 or later |
+| [React Native](react-native#readme) | TypeScript | Node 22.11 or later, React Native 0.87 |
+| [Flutter](flutter#readme) | Dart | Flutter 3.44 or later |
+| [Backend](backend#readme) | JavaScript | Node.js 20 or later, no packages |
 
-All four have the same screen. It starts PinVault, sends a request to an address you pinned, asks the
-server for a newer list, and reads a file from your vault.
+The four apps have the same screen: it starts PinVault, sends a request to an address you pinned, asks the server for
+a newer list, and reads a file from your vault. The backend sample checks that a request comes from your own app.
 
-![The Android, iOS, React Native and Flutter samples side by side](screenshot.png)
+## Quick start
 
-## Before you start
+### 1. Get your security file
 
 You need a PinVault Cloud server ([sign up](https://pinvaultcloud.com/signup)). In its panel:
 
 1. Open **Protected addresses** and pin the address your app talks to.
-2. If you want to try a vault file, upload one under **Vault** with public access and no encryption.
-3. Open **Add to your app** in the menu. Under **App file**, tick the vault file if you have one and press **Generate and download**.
+2. Open **Add to your app**. Under **App file**, press **Generate and download**.
 
-You now have `pinvault_security.json`. It tells the app where your server is and which keys to trust. It
-holds public keys and no secret, but it belongs to your server and your app, so this repository ignores it.
+You now have `pinvault_security.json`. It tells the app where your server is and which keys to trust.
 
-## Android
-
-1. Create `android/app/src/main/assets/` and put `pinvault_security.json` in it.
-2. Set `REQUEST_URL` in [`SampleConfig.kt`](android/app/src/main/java/com/pinvaultcloud/sample/SampleConfig.kt)
-   to the address you pinned.
-3. Open `android` in Android Studio and run it, or:
-
-```bash
-cd android
-./gradlew installDebug
-```
-
-## iOS
-
-1. Put `pinvault_security.json` into `ios/PinVaultSample/`. Xcode adds it to the app by itself.
-2. Set `requestURL` in [`SampleConfig.swift`](ios/PinVaultSample/SampleConfig.swift) to the address you pinned.
-3. In [`Info.plist`](ios/Info.plist), replace `YOUR-SERVER.pinvaultcloud.com` with the host in the security
-   file's `url`.
-4. Open `ios/PinVaultSample.xcodeproj`, choose your team under Signing & Capabilities and run.
-
-## React Native
-
-1. Put `pinvault_security.json` into both `react-native/android/app/src/main/assets/` (create the folder) and
-   `react-native/ios/PinVaultSample/`. The iOS build stops until the file is there.
-2. In [`SampleConfig.ts`](react-native/SampleConfig.ts), copy `id` and `url` from the security file and set
-   `requestUrl`.
-3. For iOS, replace `YOUR-SERVER.pinvaultcloud.com` in
-   [`Info.plist`](react-native/ios/PinVaultSample/Info.plist) as well.
-
-```bash
-cd react-native
-npm install
-npm run android
-```
-
-For iOS:
-
-```bash
-cd react-native/ios && pod install && cd .. && npm run ios
-```
-
-## Flutter
-
-1. Put `pinvault_security.json` into both `flutter/android/app/src/main/assets/` (create the folder) and
-   `flutter/ios/Runner/`. The iOS build stops until the file is there.
-2. In [`sample_config.dart`](flutter/lib/sample_config.dart), copy `id` and `url` from the security file and
-   set `requestUrl`.
-3. For iOS, replace `YOUR-SERVER.pinvaultcloud.com` in [`Info.plist`](flutter/ios/Runner/Info.plist) as well.
-
-```bash
-cd flutter
-flutter run
-```
-
-## See a refusal
-
-Change the pins of your address in the panel to another key, press **Check for updates** in the app, then
-**Send a pinned request**. The request is refused, because the server's key is no longer on the list. Put
-the right pin back and check for updates again: the same app connects.
-
-## Use it in your own app
-
-Three things: the library ([how to add it](GUIDE.md#install)), the security file from your panel, and a few lines
-that start PinVault.
-
-### The security file
+<details>
+<summary><b>What is in the file</b></summary>
 
 `pinvault_security.json` looks like this. The keys are shortened here: always use the file your panel makes, unchanged.
 
@@ -136,12 +86,28 @@ that start PinVault.
 The addresses you pin are not in the file. The app downloads them from your server, so you can change them without a
 new release. Your file can have more fields, for example for vault files or device checks.
 
-### The start-up code
+</details>
+
+### 2. Add the library
+
+| Platform | Add | Put the security file in |
+|---|---|---|
+| Android | `implementation("com.pinvaultcloud:pinvault:3.1.0")` | `app/src/main/assets/` |
+| iOS | Swift package `https://github.com/pinvaultcloud/PinVault` | the app target |
+| React Native | `npm install @pinvaultcloud/react-native-pinvault` | both of the places above |
+| Flutter | `flutter pub add pinvault_cloud` | both of the places above |
+
+On iOS your server's host name also goes into `Info.plist`: see [Install](GUIDE.md#install).
+
+### 3. Start PinVault
 
 Run it once, when the app starts, and wait for the result before your first request. `showError` is yours: when the
 start fails, send nothing.
 
-**Android**, in the `onCreate` of your `Application` class:
+<details>
+<summary><b>Android</b></summary>
+
+In the `onCreate` of your `Application` class:
 
 ```kotlin
 import com.pinvaultcloud.pinvault.PinVault
@@ -157,7 +123,10 @@ PinVault.init(this, options) { result ->
 }
 ```
 
-**iOS**
+</details>
+
+<details>
+<summary><b>iOS</b></summary>
 
 ```swift
 import PinVault
@@ -168,7 +137,12 @@ case .failed(let reason, _): showError(reason)
 }
 ```
 
-**React Native**, with `id` and `url` exactly as in the file:
+</details>
+
+<details>
+<summary><b>React Native</b></summary>
+
+With `id` and `url` exactly as in the file:
 
 ```ts
 import PinVault from '@pinvaultcloud/react-native-pinvault';
@@ -181,7 +155,12 @@ if (result.type === 'ready') await PinVault.schedulePeriodicUpdates();
 else showError(result.reason);
 ```
 
-**Flutter**, with `id` and `url` exactly as in the file:
+</details>
+
+<details>
+<summary><b>Flutter</b></summary>
+
+With `id` and `url` exactly as in the file:
 
 ```dart
 import 'package:pinvault_cloud/pinvault_cloud.dart';
@@ -198,9 +177,19 @@ switch (result) {
 }
 ```
 
-Next, send your requests [through PinVault](GUIDE.md#pinned-requests). [GUIDE.md](GUIDE.md) also covers vault files,
-client certificates (mTLS) and device checks. [`backend`](backend) holds the matching check for your own API, in
-Node.js.
+</details>
+
+### 4. Send your requests through it
+
+| Platform | Call |
+|---|---|
+| Android | `PinVault.getClient()`, an `OkHttpClient` |
+| iOS | `PinVault.shared.session().data(for: request)` |
+| React Native, Flutter | `PinVault.fetch(url, …)` |
+
+A server whose key is not on your list is refused. To see it happen, run a sample, change the pins of your address in
+the panel to another key, press **Check for updates** in the app, then **Send a pinned request**. Put the right pin back
+and check for updates again: the same app connects.
 
 ## Let your coding agent do it
 
@@ -221,10 +210,27 @@ code for your platform. It cannot change your pins or settings.
 Other agents take the same address. You can end an agent's access on the same page. In your panel, **Server settings** and
 then **Server activity** has the full record of what each agent read and when.
 
+## Documentation
+
+| Topic | What it covers |
+|---|---|
+| [Install](GUIDE.md#install) and [start](GUIDE.md#start) | Every platform, step by step |
+| [Pinned requests](GUIDE.md#pinned-requests) | The calls, and using your own HTTP client |
+| [Vault files](GUIDE.md#vault-files) | Settings and files your app downloads |
+| [Client certificates](GUIDE.md#client-certificates-mtls) | mTLS: only enrolled phones connect |
+| [Device checks](GUIDE.md#device-checks) | Root, emulators, debuggers, repackaged apps |
+| [Protect your own API](GUIDE.md#protect-your-own-api) | Let your backend refuse a changed app |
+| [When it does not start](GUIDE.md#when-it-does-not-start) | Messages and what to do |
+
+## Support
+
+- A question about your server or your account: [pinvaultcloud.com/support](https://pinvaultcloud.com/support)
+- A problem with a sample or the guide: [open an issue](https://github.com/pinvaultcloud/PinVault/issues/new/choose)
+- A security problem: write to security@pinvaultcloud.com, never in an issue ([security policy](.github/SECURITY.md))
+
+Never put a token, a private key or your security file in an issue.
+
 ## License
 
-The code and texts in this repository are under the [MIT license](LICENSE). The PinVault library that the
-samples download is a separate product under the [PinVault Cloud SDK License](SDK-LICENSE.md).
-
-Questions: open a request from the Support page of your account, or write an issue here if it is about a sample.
-Never put a token, a private key or your security file in an issue.
+The code and texts in this repository are under the [MIT license](LICENSE). The PinVault library that the samples
+download is a separate product under the [PinVault Cloud SDK License](SDK-LICENSE.md).

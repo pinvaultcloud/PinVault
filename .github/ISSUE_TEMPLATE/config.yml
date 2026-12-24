@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Your server, account or invoice
+    url: https://pinvaultcloud.com/support
+    about: Write to PinVault Cloud support. We answer by e-mail.
+  - name: A security problem
+    url: https://pinvaultcloud.com/security
+    about: Please report it by e-mail, not in a public issue.

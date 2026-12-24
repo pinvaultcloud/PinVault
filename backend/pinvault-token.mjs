@@ -9,7 +9,7 @@
 //   }
 import { createHash, createPublicKey, verify } from 'node:crypto';
 
-const SERVER = process.env.PINVAULT_SERVER ?? 'https://YOUR-SERVER.pinvaultcloud.com'; // your panel's address
+const SERVER = process.env.PINVAULT_SERVER ?? 'https://panel.YOUR-SERVER.pinvaultcloud.com'; // your panel's address
 const AUDIENCE = process.env.PINVAULT_AUDIENCE ?? 'default-tls'; // the environment's id: configApi "id" in pinvault_security.json
 const ORIGIN = process.env.PINVAULT_ORIGIN ?? 'https://api.example.com'; // your API, as the app calls it
 

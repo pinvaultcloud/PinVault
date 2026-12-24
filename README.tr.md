@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://pinvaultcloud.com"><img src=".github/assets/banner-tr.png" alt="PinVault Cloud: mağaza onayı beklemeden sertifika pinleme"></a>
+</p>
+
 # PinVault Cloud örnekleri
 
 [![Android](https://img.shields.io/maven-central/v/com.pinvaultcloud/pinvault?label=Android&logo=android&logoColor=white&color=0a6372)](https://central.sonatype.com/artifact/com.pinvaultcloud/pinvault)
@@ -5,40 +9,44 @@
 [![React Native](https://img.shields.io/npm/v/@pinvaultcloud/react-native-pinvault?label=React%20Native&logo=react&logoColor=white&color=0a6372)](https://www.npmjs.com/package/@pinvaultcloud/react-native-pinvault)
 [![Flutter](https://img.shields.io/pub/v/pinvault_cloud?label=Flutter&logo=flutter&logoColor=white&color=0a6372)](https://pub.dev/packages/pinvault_cloud)
 
-[English](README.md)
+[Site](https://pinvaultcloud.com) · [Hızlı başlangıç](#hızlı-başlangıç) · [Örnekler](#örnekler) · [Rehber (İngilizce)](GUIDE.md) · [Sürümler](https://github.com/pinvaultcloud/PinVault/releases) · [English](README.md)
 
-[PinVault Cloud](https://pinvaultcloud.com), mobil uygulamanızın sertifika pinlerini size ait bir sunucuda
-tutar. Uygulamanız yalnızca listeye yazdığınız sunucu anahtarlarını kabul eder. Sertifika değiştiğinde
-yeni uygulama sürümü çıkarmak yerine listeyi panelinizden güncellersiniz.
+[PinVault Cloud](https://pinvaultcloud.com), mobil uygulamanızın sertifika pinlerini size ait bir sunucuda tutar. Uygulamanız yalnızca
+listeye yazdığınız sunucu anahtarlarını kabul eder. Sertifika değiştiğinde yeni uygulama sürümü çıkarmak yerine listeyi
+panelinizden güncellersiniz.
 
-Bu depoda bunu çalışırken gösteren dört küçük uygulama var. İşinize yarayan kodu kendi uygulamanıza
-kopyalayabilirsiniz.
+Bu depoda her platform için çalışan bir uygulama ve kütüphanenin [rehberi](GUIDE.md) var.
 
-| Klasör | Uygulama | Gerekenler |
+## Nasıl çalışır
+
+![Panelde bir pini değiştirirsiniz, PinVault sunucunuz yeni listeyi imzalar, uygulamanız imzayı denetler ve API'nizi yalnızca anahtarı listedeyse kabul eder](.github/assets/how-it-works-tr.png)
+
+Uygulamanızın istekleri doğrudan kendi API'nize gider. PinVault Cloud yalnızca anahtar listesini ulaştırır, trafiğiniz
+onun üzerinden geçmez. Süresi dolmuş, yeniden gönderilmiş ya da değiştirilmiş bir liste reddedilir. Geçerli bir liste
+yoksa uygulama hiçbir istek göndermez.
+
+## Örnekler
+
+![Android, iOS, React Native ve Flutter örnekleri](.github/assets/samples.png)
+
+| Örnek | Dil | Gerekenler |
 |---|---|---|
-| [`android`](android) | Kotlin | Android Studio, JDK 17, Android 7.0 (API 24) veya üstü |
-| [`ios`](ios) | Swift, SwiftUI | Xcode 27 veya üstü, iOS 16 veya üstü |
-| [`react-native`](react-native) | TypeScript | Node 22.11 veya üstü, React Native 0.87 |
-| [`flutter`](flutter) | Dart | Flutter 3.44 veya üstü |
+| [Android](android) | Kotlin | Android Studio, JDK 17, Android 7.0 (API 24) veya üstü |
+| [iOS](ios) | Swift, SwiftUI | Xcode 27 veya üstü, iOS 16 veya üstü |
+| [React Native](react-native) | TypeScript | Node 22.11 veya üstü, React Native 0.87 |
+| [Flutter](flutter) | Dart | Flutter 3.44 veya üstü |
+| [Backend](backend) | JavaScript | Node.js 20 veya üstü, ek paket gerekmez |
 
-Dördünün de ekranı aynı: PinVault'u başlatır, pinlediğiniz bir adrese istek gönderir, sunucuda daha yeni
-liste var mı diye sorar ve kasanızdan bir dosya okur.
+Dört uygulamanın da ekranı aynı: PinVault'u başlatır, pinlediğiniz bir adrese istek gönderir, sunucuda daha yeni liste var
+mı diye sorar ve kasanızdan bir dosya okur. Backend örneği, isteğin gerçekten sizin uygulamanızdan geldiğini denetler.
 
-![Android, iOS, React Native ve Flutter örnekleri yan yana](screenshot.png)
+### Bir örneği çalıştırın
 
-## Başlamadan önce
+Önce [güvenlik dosyanızı](#1-güvenlik-dosyanızı-alın) indirin. Kasa dosyasını da denemek isterseniz **Kasa** sayfasından
+herkese açık ve şifresiz bir dosya yükleyin, güvenlik dosyasını üretirken onu da işaretleyin.
 
-Bir PinVault Cloud sunucunuz olmalı ([üye olun](https://pinvaultcloud.com/signup)). Panelinizde:
-
-1. **Korunan adresler**'i açın ve uygulamanızın bağlandığı adresi pinleyin.
-2. Kasa dosyasını denemek isterseniz **Kasa** sayfasından, herkese açık ve şifresiz bir dosya yükleyin.
-3. Menüden **Uygulamaya ekle**'yi açın. **Uygulama dosyası** altında, varsa kasa dosyanızı işaretleyin ve **Dosyayı üret ve indir**'e basın.
-
-Elinizde artık `pinvault_security.json` var. Bu dosya uygulamaya sunucunuzun yerini ve hangi anahtarlara
-güveneceğini söyler. İçinde açık anahtarlar bulunur, gizli bilgi yoktur. Yine de sizin sunucunuza ve
-uygulamanıza özeldir, bu yüzden depo onu yok sayar.
-
-## Android
+<details>
+<summary><b>Android</b></summary>
 
 1. `android/app/src/main/assets/` klasörünü açın ve `pinvault_security.json` dosyasını içine koyun.
 2. [`SampleConfig.kt`](android/app/src/main/java/com/pinvaultcloud/sample/SampleConfig.kt) içindeki
@@ -50,7 +58,10 @@ cd android
 ./gradlew installDebug
 ```
 
-## iOS
+</details>
+
+<details>
+<summary><b>iOS</b></summary>
 
 1. `pinvault_security.json` dosyasını `ios/PinVaultSample/` içine koyun. Xcode dosyayı uygulamaya kendisi ekler.
 2. [`SampleConfig.swift`](ios/PinVaultSample/SampleConfig.swift) içindeki `requestURL` değerine pinlediğiniz
@@ -59,7 +70,10 @@ cd android
    `url` değerinin sunucu adını yazın.
 4. `ios/PinVaultSample.xcodeproj` dosyasını açın, Signing & Capabilities altında takımınızı seçip çalıştırın.
 
-## React Native
+</details>
+
+<details>
+<summary><b>React Native</b></summary>
 
 1. `pinvault_security.json` dosyasını hem `react-native/android/app/src/main/assets/` (klasörü siz açın) hem de
    `react-native/ios/PinVaultSample/` içine koyun. Dosya yerinde değilse iOS derlemesi durur.
@@ -80,7 +94,10 @@ iOS için:
 cd react-native/ios && pod install && cd .. && npm run ios
 ```
 
-## Flutter
+</details>
+
+<details>
+<summary><b>Flutter</b></summary>
 
 1. `pinvault_security.json` dosyasını hem `flutter/android/app/src/main/assets/` (klasörü siz açın) hem de
    `flutter/ios/Runner/` içine koyun. Dosya yerinde değilse iOS derlemesi durur.
@@ -94,18 +111,22 @@ cd flutter
 flutter run
 ```
 
-## Reddedilen bir isteği görün
+</details>
 
-Panelde adresinizin pinlerini başka bir anahtarla değiştirin. Uygulamada **Check for updates**, sonra
-**Send a pinned request** düğmesine basın. Sunucunun anahtarı artık listede olmadığı için istek reddedilir.
-Doğru pini geri koyup güncellemeleri yeniden denetleyin: aynı uygulama bağlanır.
+## Hızlı başlangıç
 
-## Kendi uygulamanızda kullanın
+### 1. Güvenlik dosyanızı alın
 
-Üç şey gerekir: kütüphane ([nasıl eklenir](GUIDE.md#install), İngilizce), panelinizden indirdiğiniz güvenlik dosyası
-ve PinVault'u başlatan birkaç satır kod.
+Bir PinVault Cloud sunucunuz olmalı ([üye olun](https://pinvaultcloud.com/signup)). Panelinizde:
 
-### Güvenlik dosyası
+1. **Korunan adresler**'i açın ve uygulamanızın bağlandığı adresi pinleyin.
+2. **Uygulamaya ekle**'yi açın. **Uygulama dosyası** altında **Dosyayı üret ve indir**'e basın.
+
+Elinizde artık `pinvault_security.json` var. Bu dosya uygulamaya sunucunuzun yerini ve hangi anahtarlara güveneceğini
+söyler.
+
+<details>
+<summary><b>Dosyanın içinde ne var</b></summary>
 
 `pinvault_security.json` şöyle görünür. Anahtarlar burada kısaltıldı: her zaman panelinizin ürettiği dosyayı,
 değiştirmeden kullanın.
@@ -141,12 +162,28 @@ değiştirmeden kullanın.
 Pinlediğiniz adresler dosyada yazmaz. Uygulama onları sunucunuzdan indirir, bu yüzden yeni sürüm yayınlamadan
 değiştirebilirsiniz. Sizin dosyanızda başka alanlar da olabilir, örneğin kasa dosyaları ya da cihaz denetimleri için.
 
-### Başlatma kodu
+</details>
+
+### 2. Kütüphaneyi ekleyin
+
+| Platform | Ekleyin | Güvenlik dosyasının yeri |
+|---|---|---|
+| Android | `implementation("com.pinvaultcloud:pinvault:3.1.0")` | `app/src/main/assets/` |
+| iOS | Swift paketi `https://github.com/pinvaultcloud/PinVault` | uygulama hedefi (target) |
+| React Native | `npm install @pinvaultcloud/react-native-pinvault` | yukarıdaki iki yer |
+| Flutter | `flutter pub add pinvault_cloud` | yukarıdaki iki yer |
+
+iOS'ta sunucunuzun adı `Info.plist` içine de yazılır: [Install](GUIDE.md#install) (İngilizce).
+
+### 3. PinVault'u başlatın
 
 Uygulama açılırken bir kez çalıştırın ve ilk istekten önce sonucu bekleyin. `showError` sizin yazacağınız işlevdir:
 başlatma başarısız olursa hiçbir istek göndermeyin.
 
-**Android**, `Application` sınıfınızın `onCreate` işlevinde:
+<details>
+<summary><b>Android</b></summary>
+
+`Application` sınıfınızın `onCreate` işlevinde:
 
 ```kotlin
 import com.pinvaultcloud.pinvault.PinVault
@@ -162,7 +199,10 @@ PinVault.init(this, options) { result ->
 }
 ```
 
-**iOS**
+</details>
+
+<details>
+<summary><b>iOS</b></summary>
 
 ```swift
 import PinVault
@@ -173,7 +213,12 @@ case .failed(let reason, _): showError(reason)
 }
 ```
 
-**React Native**, `id` ve `url` dosyadakiyle aynı olmalı:
+</details>
+
+<details>
+<summary><b>React Native</b></summary>
+
+`id` ve `url` dosyadakiyle aynı olmalı:
 
 ```ts
 import PinVault from '@pinvaultcloud/react-native-pinvault';
@@ -186,7 +231,12 @@ if (result.type === 'ready') await PinVault.schedulePeriodicUpdates();
 else showError(result.reason);
 ```
 
-**Flutter**, `id` ve `url` dosyadakiyle aynı olmalı:
+</details>
+
+<details>
+<summary><b>Flutter</b></summary>
+
+`id` ve `url` dosyadakiyle aynı olmalı:
 
 ```dart
 import 'package:pinvault_cloud/pinvault_cloud.dart';
@@ -203,9 +253,19 @@ switch (result) {
 }
 ```
 
-Sonra isteklerinizi [PinVault üzerinden](GUIDE.md#pinned-requests) gönderin. [GUIDE.md](GUIDE.md) (İngilizce) kasa
-dosyalarını, istemci sertifikalarını (mTLS) ve cihaz denetimlerini de anlatır. [`backend`](backend) klasöründe, kendi
-API'nizin yapacağı denetimin Node.js örneği var.
+</details>
+
+### 4. İsteklerinizi onun üzerinden gönderin
+
+| Platform | Çağrı |
+|---|---|
+| Android | `PinVault.getClient()`, bir `OkHttpClient` |
+| iOS | `PinVault.shared.session().data(for: request)` |
+| React Native, Flutter | `PinVault.fetch(url, …)` |
+
+Anahtarı listenizde olmayan sunucu reddedilir. Bunu görmek için bir örneği çalıştırın ve panelde adresinizin pinlerini
+başka bir anahtarla değiştirin. Uygulamada **Check for updates**, sonra **Send a pinned request** düğmesine basın. Doğru
+pini geri koyup güncellemeleri yeniden denetleyin: aynı uygulama bağlanır.
 
 ## Kodlama ajanınıza yaptırın
 
@@ -227,10 +287,29 @@ Diğer ajanlar da aynı adresi kullanır. Bir ajanın erişimini aynı sayfadan 
 zaman okuduğunu panelinizde **Sunucu ayarları**'nın altındaki
 **Sunucu etkinliği** sayfası gösterir.
 
+## Belgeler
+
+Rehber İngilizcedir.
+
+| Konu | İçinde ne var |
+|---|---|
+| [Kurulum](GUIDE.md#install) ve [başlatma](GUIDE.md#start) | Her platform için adım adım |
+| [Pinli istekler](GUIDE.md#pinned-requests) | Çağrılar ve kendi HTTP istemciniz |
+| [Kasa dosyaları](GUIDE.md#vault-files) | Uygulamanızın indirdiği ayarlar ve dosyalar |
+| [İstemci sertifikaları](GUIDE.md#client-certificates-mtls) | mTLS: yalnızca kayıtlı telefonlar bağlanır |
+| [Cihaz denetimleri](GUIDE.md#device-checks) | Root, emülatör, hata ayıklayıcı, yeniden paketlenmiş uygulama |
+| [Kendi API'nizi koruyun](GUIDE.md#protect-your-own-api) | Backend'iniz değiştirilmiş uygulamayı reddetsin |
+| [Başlamıyorsa](GUIDE.md#when-it-does-not-start) | Mesajlar ve yapılacaklar |
+
+## Destek
+
+- Sunucunuz ya da hesabınızla ilgili sorular: [pinvaultcloud.com/support](https://pinvaultcloud.com/support)
+- Bir örnek ya da rehberle ilgili sorunlar: [kayıt açın](https://github.com/pinvaultcloud/PinVault/issues/new/choose)
+- Güvenlik açığı: security@pinvaultcloud.com adresine yazın, kayıt açmayın ([güvenlik politikası](.github/SECURITY.md), İngilizce)
+
+Kayda hiçbir zaman token, özel anahtar ya da güvenlik dosyanızı koymayın.
+
 ## Lisans
 
-Bu depodaki kod ve metinler [MIT lisansı](LICENSE) altındadır. Örneklerin indirdiği PinVault kütüphanesi
-ayrı bir üründür, [PinVault Cloud SDK lisansı](SDK-LICENSE.md) altındadır.
-
-Sorularınız için hesabınızdaki Destek sayfasından yazın. Sorun bir örnekle ilgiliyse buradan kayıt da
-açabilirsiniz. Kayda hiçbir zaman token, özel anahtar ya da güvenlik dosyanızı koymayın.
+Bu depodaki kod ve metinler [MIT lisansı](LICENSE) altındadır. Örneklerin indirdiği PinVault kütüphanesi ayrı bir
+üründür, [PinVault Cloud SDK lisansı](SDK-LICENSE.md) altındadır.
