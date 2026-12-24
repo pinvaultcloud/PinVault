@@ -13,7 +13,7 @@ parts the samples leave out. A coding agent can do this work with your server's 
 | React Native | `npm install @pinvaultcloud/react-native-pinvault`, then `pod install` |
 | Flutter | `flutter pub add pinvault_cloud` |
 
-Download `pinvault_security.json` from your panel (**Setup wizard**, **4 · Code**, **App file**) and put it here,
+Download `pinvault_security.json` from your panel (**Add to your app**, **App file**) and put it here,
 unchanged:
 
 | Platform | Place |
@@ -168,10 +168,10 @@ rule and encryption in the panel.
 With mTLS your server also checks the phone: only enrolled devices connect. Each phone makes its own key, which
 never leaves it, and trades a one-time token for a certificate.
 
-1. In the panel, generate the security file with the mTLS Config API as well. It is marked optional, because a
+1. In the panel, generate the security file with the mTLS environment as well. It is marked optional, because a
    new phone has no certificate yet.
-2. In the panel, open the mTLS Config API and its **Client certificates** tab. Under **Enrollment token**, give a
-   client ID and press **Generate token**. The token is shown once and works once.
+2. In the panel, pick the mTLS environment and open **Settings**, then **Client certificates** under it. Under
+   **Enrollment token**, give a client ID and press **Generate token**. The token is shown once and works once.
 3. Give the token to that phone while the app runs: from your backend after sign-in, or as a QR code. Never
    build a token into the app.
 
@@ -211,9 +211,10 @@ the mTLS block's `id` and `url` to `configApis` once the phone is enrolled.
 
 The security file from your panel also turns on device checks. While it runs, the app reports what it finds on the
 phone: root or jailbreak, an emulator, a debugger, hooking tools, a repackaged copy of your app. Your server decides,
-not the app. In the panel, open the Config API and its **Attestation** tab to choose, for each finding, whether it
-rejects the phone, only warns or is ignored. A rejected phone gets no `PinVault-Token`, so your own API can turn it
-away (below). Your pins still reach it.
+not the app. The environment's type (Test, Pilot, Production or one you make) says, for each finding, whether it
+rejects the phone, only warns or is ignored. To read the rules or make a type of your own, open **Server settings** in
+the panel, then **Environment types**. A rejected phone gets no `PinVault-Token`, so your own API can turn it away
+(below). Your pins still reach it.
 
 Begin with warnings. Look at what your own users' phones report, then turn on the rejections you want.
 
@@ -246,8 +247,8 @@ Answer a refusal with `401` and `WWW-Authenticate: PinVault-Token error="invalid
 token and tries once more by itself.
 
 A phone's key stays with its installation. When someone removes your app and installs it again on Android, the phone
-comes with a new key and gets no token until you let it: in the panel, on the **Attestation** tab, open the phone under
-**Attested devices** and forget its key.
+comes with a new key and gets no token until you let it: in the panel, on the environment's **Devices** page, open the
+phone under **Attested devices** and forget its key.
 
 ### Google's opinion (optional, Android)
 

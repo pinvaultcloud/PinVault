@@ -32,8 +32,7 @@ Bir PinVault Cloud sunucunuz olmalı ([üye olun](https://pinvaultcloud.com/sign
 
 1. **Korunan adresler**'i açın ve uygulamanızın bağlandığı adresi pinleyin.
 2. Kasa dosyasını denemek isterseniz **Kasa** sayfasından, herkese açık ve şifresiz bir dosya yükleyin.
-3. **Sunucu ayarları**'nda **Kurulum sihirbazı**'nı, sonra **4 · Kod** adımını açın. **Uygulama dosyası** altında, varsa kasa
-   dosyanızı işaretleyin ve **Dosyayı üret ve indir**'e basın.
+3. Menüden **Uygulamaya ekle**'yi açın. **Uygulama dosyası** altında, varsa kasa dosyanızı işaretleyin ve **Dosyayı üret ve indir**'e basın.
 
 Elinizde artık `pinvault_security.json` var. Bu dosya uygulamaya sunucunuzun yerini ve hangi anahtarlara
 güveneceğini söyler. İçinde açık anahtarlar bulunur, gizli bilgi yoktur. Yine de sizin sunucunuza ve
@@ -225,7 +224,8 @@ ve platformunuzun başlangıç kodu. Pinlerinizi ve ayarlarınızı değiştirem
 4. Ne istediğinizi yazın, örneğin: "Bu uygulamaya PinVault'u ekle. pinvault MCP sunucusunu kullan."
 
 Diğer ajanlar da aynı adresi kullanır. Bir ajanın erişimini aynı sayfadan bitirebilirsiniz. Hangi ajanın neyi ne
-zaman okuduğunu panelinizin **Denetim kaydı** sayfası gösterir.
+zaman okuduğunu panelinizde **Sunucu ayarları**'nın altındaki
+**Sunucu etkinliği** sayfası gösterir.
 
 ## Lisans
 
@@ -233,4 +233,4 @@ Bu depodaki kod ve metinler [MIT lisansı](LICENSE) altındadır. Örneklerin in
 ayrı bir üründür, [PinVault Cloud SDK lisansı](SDK-LICENSE.md) altındadır.
 
 Sorularınız için hesabınızdaki Destek sayfasından yazın. Sorun bir örnekle ilgiliyse buradan kayıt da
-açabilirsiniz. Kayda hiçbir zaman jeton, özel anahtar ya da güvenlik dosyanızı koymayın.
+açabilirsiniz. Kayda hiçbir zaman token, özel anahtar ya da güvenlik dosyanızı koymayın.

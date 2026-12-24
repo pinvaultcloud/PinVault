@@ -31,8 +31,7 @@ You need a PinVault Cloud server ([sign up](https://pinvaultcloud.com/signup)). 
 
 1. Open **Protected addresses** and pin the address your app talks to.
 2. If you want to try a vault file, upload one under **Vault** with public access and no encryption.
-3. Open **Server settings**, then **Setup wizard** and **4 · Code**. Under **App file**, tick the vault file if you have one and
-   press **Generate and download**.
+3. Open **Add to your app** in the menu. Under **App file**, tick the vault file if you have one and press **Generate and download**.
 
 You now have `pinvault_security.json`. It tells the app where your server is and which keys to trust. It
 holds public keys and no secret, but it belongs to your server and your app, so this repository ignores it.
@@ -219,8 +218,8 @@ code for your platform. It cannot change your pins or settings.
 3. In Claude Code type `/mcp`, choose **pinvault** and sign in. Your browser opens PinVault Cloud, which asks whether the agent may read your server.
 4. Ask for what you want, for example: "Add PinVault to this app. Use the pinvault MCP server."
 
-Other agents take the same address. You can end an agent's access on the same page. The **Audit log** page of your
-panel shows what each agent read and when.
+Other agents take the same address. You can end an agent's access on the same page. In your panel, **Server settings** and
+then **Server activity** has the full record of what each agent read and when.
 
 ## License
 
