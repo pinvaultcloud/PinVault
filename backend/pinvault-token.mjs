@@ -10,7 +10,7 @@
 import { createHash, createPublicKey, verify } from 'node:crypto';
 
 const SERVER = process.env.PINVAULT_SERVER ?? 'https://YOUR-SERVER.pinvaultcloud.com'; // your panel's address
-const AUDIENCE = process.env.PINVAULT_AUDIENCE ?? 'default-tls'; // the Config API's "id" in pinvault_security.json
+const AUDIENCE = process.env.PINVAULT_AUDIENCE ?? 'default-tls'; // the environment's id: configApi "id" in pinvault_security.json
 const ORIGIN = process.env.PINVAULT_ORIGIN ?? 'https://api.example.com'; // your API, as the app calls it
 
 /** Null when the request comes from your genuine app, else the reason, for your log. */
@@ -18,7 +18,7 @@ export async function checkPinVault(req) {
   try {
     const now = Date.now() / 1000;
 
-    // 1. The token: signed by your PinVault server, for this Config API, not expired.
+    // 1. The token: signed by your PinVault server, for this environment, not expired.
     const token = req.headers['pinvault-token'];
     if (!token) return 'no token';
     const t = parse(token);
