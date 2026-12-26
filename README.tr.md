@@ -9,7 +9,7 @@
 [![React Native](https://img.shields.io/npm/v/@pinvaultcloud/react-native-pinvault?label=React%20Native&logo=react&logoColor=white&color=0a6372)](https://www.npmjs.com/package/@pinvaultcloud/react-native-pinvault)
 [![Flutter](https://img.shields.io/pub/v/pinvault_cloud?label=Flutter&logo=flutter&logoColor=white&color=0a6372)](https://pub.dev/packages/pinvault_cloud)
 
-[Site](https://pinvaultcloud.com) · [Hızlı başlangıç](#hızlı-başlangıç) · [Örnekler](#örnekler) · [Rehber (İngilizce)](GUIDE.md) · [Sürümler](https://github.com/pinvaultcloud/PinVault/releases) · [English](README.md)
+[Site](https://pinvaultcloud.com) · [Hızlı başlangıç](#hızlı-başlangıç) · [Desteklenen sürümler](#desteklenen-sürümler) · [Örnekler](#örnekler) · [Rehber (İngilizce)](GUIDE.md) · [Sürümler](https://github.com/pinvaultcloud/PinVault/releases) · [English](README.md)
 
 [PinVault Cloud](https://pinvaultcloud.com), mobil uygulamanızın sertifika pinlerini size ait bir sunucuda tutar. Uygulamanız yalnızca
 listeye yazdığınız sunucu anahtarlarını kabul eder. Sertifika değiştiğinde yeni uygulama sürümü çıkarmak yerine listeyi
@@ -25,11 +25,24 @@ Uygulamanızın istekleri doğrudan kendi API'nize gider. PinVault Cloud yalnız
 onun üzerinden geçmez. Süresi dolmuş, yeniden gönderilmiş ya da değiştirilmiş bir liste reddedilir. Geçerli bir liste
 yoksa uygulama hiçbir istek göndermez.
 
+## Desteklenen sürümler
+
+Kütüphanenin kendi uygulamanızda istedikleri:
+
+| Platform | Telefon | Projeniz |
+|---|---|---|
+| Android | Android 7.0 (API 24) veya üstü | Kotlin 1.9 veya üstü, `compileSdk` 35 veya üstü, JDK 17 |
+| iOS | iOS 15 veya üstü | Xcode 27 veya üstü; daha eskisi denenmedi |
+| React Native | Android 7.0 (API 24), iOS 15.1 veya üstü | React Native 0.81 veya üstü, New Architecture, Hermes |
+| Flutter | Android 7.0 (API 24), iOS 15 veya üstü | Flutter 3.44 veya üstü |
+
+[Örnekler](#örnekler) daha yeni araçlarla hazırlandı; bu yüzden bazıları daha yenisini ister.
+
 ## Örnekler
 
 ![Android, iOS, React Native ve Flutter örnekleri](.github/assets/samples.png)
 
-| Örnek | Dil | Gerekenler |
+| Örnek | Dil | Örneği çalıştırmak için |
 |---|---|---|
 | [Android](android) | Kotlin | Android Studio, JDK 17, Android 7.0 (API 24) veya üstü |
 | [iOS](ios) | Swift, SwiftUI | Xcode 27 veya üstü, iOS 16 veya üstü |

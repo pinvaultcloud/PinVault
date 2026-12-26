@@ -9,7 +9,7 @@
 [![React Native](https://img.shields.io/npm/v/@pinvaultcloud/react-native-pinvault?label=React%20Native&logo=react&logoColor=white&color=0a6372)](https://www.npmjs.com/package/@pinvaultcloud/react-native-pinvault)
 [![Flutter](https://img.shields.io/pub/v/pinvault_cloud?label=Flutter&logo=flutter&logoColor=white&color=0a6372)](https://pub.dev/packages/pinvault_cloud)
 
-[Website](https://pinvaultcloud.com) · [Quick start](#quick-start) · [Samples](#samples) · [Guide](GUIDE.md) · [Releases](https://github.com/pinvaultcloud/PinVault/releases) · [Türkçe](README.tr.md)
+[Website](https://pinvaultcloud.com) · [Quick start](#quick-start) · [Supported versions](#supported-versions) · [Samples](#samples) · [Guide](GUIDE.md) · [Releases](https://github.com/pinvaultcloud/PinVault/releases) · [Türkçe](README.tr.md)
 
 [PinVault Cloud](https://pinvaultcloud.com) keeps the certificate pins of your mobile app on a server of your own. Your app accepts only
 the server keys you listed. When a certificate changes, you update the list in your panel instead of shipping a new
@@ -24,11 +24,24 @@ This repository has four working apps, one for each platform, and the [guide](GU
 Your app's requests go straight to your own API. PinVault Cloud delivers the list of keys; your traffic does not pass
 through it. An expired, replayed or changed list is refused, and without a valid list the app sends nothing.
 
+## Supported versions
+
+What the library needs in your own app:
+
+| Platform | Phones | Your project |
+|---|---|---|
+| Android | Android 7.0 (API 24) or later | Kotlin 1.9 or later, `compileSdk` 35 or later, JDK 17 |
+| iOS | iOS 15 or later | Xcode 27 or later; older versions are not tested |
+| React Native | Android 7.0 (API 24), iOS 15.1 or later | React Native 0.81 or later, New Architecture, Hermes |
+| Flutter | Android 7.0 (API 24), iOS 15 or later | Flutter 3.44 or later |
+
+The [samples](#samples) are made with newer tools, so some of them ask for more.
+
 ## Samples
 
 ![The Android, iOS, React Native and Flutter samples](.github/assets/samples.png)
 
-| Sample | Language | Needs |
+| Sample | Language | To run the sample |
 |---|---|---|
 | [Android](android#readme) | Kotlin | Android Studio, JDK 17, Android 7.0 (API 24) or later |
 | [iOS](ios#readme) | Swift, SwiftUI | Xcode 27 or later, iOS 16 or later |
