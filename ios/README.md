@@ -27,7 +27,13 @@ xcodebuild -project PinVaultSample.xcodeproj -scheme PinVaultSample -destination
 Leave signing on, for the simulator too: "Sign to Run Locally" is enough. An app built with `CODE_SIGNING_ALLOWED=NO` has
 no Keychain, and PinVault does not start in it (error -34018).
 
+## Alamofire, Kingfisher
+
+[`NetworkLibraries`](NetworkLibraries#readme) has the files that put these two behind your pins. The app above does not use
+them.
+
 ## Next
 
+- [Which networking libraries are pinned](../GUIDE.md#which-networking-libraries-are-pinned)
 - [Use PinVault in your own app](../GUIDE.md)
 - [When it does not start](../GUIDE.md#when-it-does-not-start)

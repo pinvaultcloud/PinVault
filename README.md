@@ -216,6 +216,7 @@ then **Server activity** has the full record of what each agent read and when.
 |---|---|
 | [Install](GUIDE.md#install) and [start](GUIDE.md#start) | Every platform, step by step |
 | [Pinned requests](GUIDE.md#pinned-requests) | The calls, and using your own HTTP client |
+| [Networking libraries](GUIDE.md#which-networking-libraries-are-pinned) | Retrofit, Ktor, Coil, Glide, Apollo, Volley, Alamofire, Kingfisher, axios, Dio: which are pinned and how |
 | [Vault files](GUIDE.md#vault-files) | Settings and files your app downloads |
 | [Client certificates](GUIDE.md#client-certificates-mtls) | mTLS: only enrolled phones connect |
 | [Device checks](GUIDE.md#device-checks) | Root, emulators, debuggers, repackaged apps |

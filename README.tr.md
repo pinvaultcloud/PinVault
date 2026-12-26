@@ -329,6 +329,7 @@ Rehber İngilizcedir.
 |---|---|
 | [Kurulum](GUIDE.md#install) ve [başlatma](GUIDE.md#start) | Her platform için adım adım |
 | [Pinli istekler](GUIDE.md#pinned-requests) | Çağrılar ve kendi HTTP istemciniz |
+| [Ağ kütüphaneleri](GUIDE.md#which-networking-libraries-are-pinned) | Retrofit, Ktor, Coil, Glide, Apollo, Volley, Alamofire, Kingfisher, axios, Dio: hangisi pinli, nasıl bağlanır |
 | [Kasa dosyaları](GUIDE.md#vault-files) | Uygulamanızın indirdiği ayarlar ve dosyalar |
 | [İstemci sertifikaları](GUIDE.md#client-certificates-mtls) | mTLS: yalnızca kayıtlı telefonlar bağlanır |
 | [Cihaz denetimleri](GUIDE.md#device-checks) | Root, emülatör, hata ayıklayıcı, yeniden paketlenmiş uygulama |

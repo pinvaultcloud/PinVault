@@ -12,6 +12,7 @@ local.properties
 xcuserdata/
 DerivedData/
 .build/
+.swiftpm/
 node_modules/
 Pods/
 .dart_tool/

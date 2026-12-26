@@ -27,7 +27,18 @@ This installs on every phone and emulator that is connected. For one of them, ta
 ANDROID_SERIAL=emulator-5554 ./gradlew installDebug
 ```
 
+## Retrofit, Ktor, Coil, Glide, Apollo, Volley
+
+[`network-libraries`](network-libraries/src/main/java/com/pinvaultcloud/sample/networklibraries) has one file for each: copy
+the one you need into your app. The app above does not use them. To see each library reach a pinned server and refuse
+another one, run their test on an emulator. It needs neither a PinVault server nor a security file:
+
+```bash
+ANDROID_SERIAL=emulator-5554 ./gradlew :network-libraries:connectedDebugAndroidTest
+```
+
 ## Next
 
+- [Which networking libraries are pinned](../GUIDE.md#which-networking-libraries-are-pinned)
 - [Use PinVault in your own app](../GUIDE.md)
 - [When it does not start](../GUIDE.md#when-it-does-not-start)

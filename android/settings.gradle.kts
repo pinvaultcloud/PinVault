@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "PinVaultSample"
 include(":app")
+include(":network-libraries")

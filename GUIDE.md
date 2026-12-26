@@ -114,6 +114,84 @@ itself when to run it; without them the update runs only while the app is open:
 A server whose key is not on the list is refused, and so is an address that has no pins at all. The call then
 fails like any connection error. A request over plain `http` is refused before it is sent.
 
+### Which networking libraries are pinned
+
+PinVault checks the requests that go through its own client. Another library is pinned only when you give it that client,
+or put a small file between the two. A client your code makes elsewhere (`OkHttpClient()`, `URLSession.shared`) is **not**
+pinned, and nothing warns you.
+
+| Platform | Give it the pinned client | Copy a file into your app | Not pinned |
+|---|---|---|---|
+| Android | Retrofit, Ktor with the OkHttp engine, Coil, Glide, Apollo Kotlin: [one file each](android/network-libraries/src/main/java/com/pinvaultcloud/sample/networklibraries) | Volley: [`PinVaultStack.kt`](android/network-libraries/src/main/java/com/pinvaultcloud/sample/networklibraries/PinVaultStack.kt) | `HttpsURLConnection` (Volley's own stack uses it), `WebView`, Ktor's other engines, an `OkHttpClient()` of your own |
+| iOS | Your own configuration: `PinVault.shared.applyTo(configuration)` returns a pinned session | Alamofire, Kingfisher: [`NetworkLibraries`](ios/NetworkLibraries#readme) | `URLSession.shared` or a session of your own, `AsyncImage`, `WKWebView`, SDWebImage |
+| React Native | Nothing to do for `fetch`, axios, `XMLHttpRequest`, `<Image>`, `WebSocket` and Expo's `fetch`. On Android also `expo-image` and `react-native-fast-image` | | `react-native-webview`, `expo-file-system`. On iOS also `expo-image` and `react-native-fast-image` |
+| Flutter | `PinVault.fetch`, `PinVaultWebSocket` | Dio, `package:http`: in the package, under `example/lib/network_libraries` | `HttpClient` of `dart:io`, `Image.network`, `cached_network_image`, `web_socket_channel`, `webview_flutter` |
+
+Build these clients after PinVault answered that it is ready, and again after `reset()`: a client from before a reset
+refuses every request.
+
+The package pages say more about [React Native](https://www.npmjs.com/package/@pinvaultcloud/react-native-pinvault) and
+[Flutter](https://pub.dev/packages/pinvault_cloud#which-networking-libraries-are-pinned). In Flutter,
+`PinVault.guardDartNetworking()` makes the connections that Dart opens by itself fail, so a forgotten one cannot go out
+unpinned.
+
+<details>
+<summary><b>Android</b></summary>
+
+```kotlin
+// After PinVault.init answered InitResult.Ready.
+
+// Retrofit
+Retrofit.Builder().baseUrl(baseUrl).client(PinVault.getClient())
+    .addConverterFactory(ScalarsConverterFactory.create()).build()
+
+// Ktor. It follows redirects itself and would send your own headers to the next host: leave that to your code.
+HttpClient(OkHttp) { engine { preconfigured = PinVault.getClient() }; followRedirects = false }
+
+// Coil 3, before the first image. The loader Coil makes by itself is not pinned.
+SingletonImageLoader.setSafe { context ->
+    ImageLoader.Builder(context)
+        .components { add(OkHttpNetworkFetcherFactory(callFactory = { PinVault.getClient() })) }
+        .build()
+}
+
+// Glide, before the first image
+Glide.get(context).registry.replace(
+    GlideUrl::class.java, InputStream::class.java, OkHttpUrlLoader.Factory(PinVault.getClient())
+)
+
+// Apollo Kotlin 4
+ApolloClient.Builder().serverUrl(serverUrl).okHttpClient(PinVault.getClient()).build()
+
+// Volley, with PinVaultStack.kt in your app
+Volley.newRequestQueue(context, PinVaultStack())
+```
+
+These clients follow a new pin list by themselves, so you can keep one of each for the whole app. The files, with the
+dependency each one needs, are in [`android/network-libraries`](android/network-libraries).
+
+</details>
+
+<details>
+<summary><b>iOS</b></summary>
+
+```swift
+// After PinVault.shared.start answered .ready.
+
+// Alamofire, with PinVaultAlamofire.swift and PinVaultRecoveryGate.swift in your app
+let session = PinVaultAlamofire.makeSession()
+let text = try await session.request("https://api.example.com/v1/me").serializingString().value
+
+// Kingfisher, with PinVaultKingfisher.swift and PinVaultRecoveryGate.swift in your app
+PinVaultKingfisher().install()   // KFImage, imageView.kf.setImage
+```
+
+Both check the pins of every new connection. They do less than `PinVault.shared.session()`: no client certificate, no
+device check token, plain `http` is not refused, and a connection that is already open is not checked again. See
+[what to know](ios/NetworkLibraries#what-to-know).
+
+</details>
+
 ## Vault files
 
 A vault file is a file you change in the panel and your app downloads: settings, a price list, a model. The app

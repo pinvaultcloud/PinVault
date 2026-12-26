@@ -1,0 +1,33 @@
+{
+  "originHash" : "470a6b7c4273f1ba0588ce97a8b7c2e6df4bf99287a1b7f7c3845b4d0f5612b3",
+  "pins" : [
+    {
+      "identity" : "alamofire",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Alamofire/Alamofire.git",
+      "state" : {
+        "revision" : "bda9ed57d72988a3a2ada33d824583541f86eac6",
+        "version" : "5.12.2"
+      }
+    },
+    {
+      "identity" : "kingfisher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/onevcat/Kingfisher.git",
+      "state" : {
+        "revision" : "a1be68c1aea946fb6f95f12f6726fadc45a26c50",
+        "version" : "8.17.2"
+      }
+    },
+    {
+      "identity" : "pinvault",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pinvaultcloud/PinVault",
+      "state" : {
+        "revision" : "ee54d73f0a58cad1e8623e38424ca77839f69ef7",
+        "version" : "3.2.0"
+      }
+    }
+  ],
+  "version" : 3
+}
