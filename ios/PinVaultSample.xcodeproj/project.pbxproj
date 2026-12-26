@@ -330,7 +330,7 @@
 			repositoryURL = "https://github.com/pinvaultcloud/PinVault";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.1.0;
+				minimumVersion = 3.2.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

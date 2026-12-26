@@ -14,12 +14,16 @@ security file. The file belongs to your server and your app, so this repository 
 1. Put `pinvault_security.json` into both `android/app/src/main/assets/` (create the folder) and
    `ios/Runner/`. The iOS build stops until the file is there.
 2. In [`sample_config.dart`](lib/sample_config.dart), copy `id` and `url` from the security file and
-   set `requestUrl`.
-3. For iOS, replace `YOUR-SERVER.pinvaultcloud.com` in [`Info.plist`](ios/Runner/Info.plist) as well.
+   set `requestUrl`. For the vault file, write its name in `vaultFile` as well: while it is empty, the app does not show
+   the vault part.
+3. For iOS, replace `YOUR-SERVER.pinvaultcloud.com` in [`Info.plist`](ios/Runner/Info.plist) as well. For a real iPhone, open
+   `ios/Runner.xcworkspace` in Xcode once and choose your team under Signing & Capabilities.
 
 ```bash
 flutter run
 ```
+
+With more than one device connected, pick one from `flutter devices`: `flutter run -d emulator-5554`.
 
 ## Next
 

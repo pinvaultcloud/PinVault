@@ -17,7 +17,7 @@ body:
     attributes:
       label: Versions
       description: The PinVault library, and the tool or system it happens with
-      placeholder: PinVault 3.1.0, Android Studio, Android 16
+      placeholder: PinVault 3.2.0, Android Studio, Android 16
     validations:
       required: true
   - type: textarea

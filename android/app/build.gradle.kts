@@ -32,7 +32,7 @@ android {
 }
 
 dependencies {
-    implementation("com.pinvaultcloud:pinvault:3.1.0")
+    implementation("com.pinvaultcloud:pinvault:3.2.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 }

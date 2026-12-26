@@ -58,10 +58,10 @@ packages:
     dependency: "direct main"
     description:
       name: pinvault_cloud
-      sha256: e9fa25cc7237e5a9f5c7f23e8f77b440ea416a6b39239ceba689b681ac3a8033
+      sha256: "5318294aadcb50b61da876e1f47b68aae1ba2aef20b6ba0b2b40597509253ce4"
       url: "https://pub.dev"
     source: hosted
-    version: "3.1.0"
+    version: "3.2.0"
   sky_engine:
     dependency: transitive
     description: flutter

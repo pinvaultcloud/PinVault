@@ -92,7 +92,7 @@ new release. Your file can have more fields, for example for vault files or devi
 
 | Platform | Add | Put the security file in |
 |---|---|---|
-| Android | `implementation("com.pinvaultcloud:pinvault:3.1.0")` | `app/src/main/assets/` |
+| Android | `implementation("com.pinvaultcloud:pinvault:3.2.0")` | `app/src/main/assets/` |
 | iOS | Swift package `https://github.com/pinvaultcloud/PinVault` | the app target |
 | React Native | `npm install @pinvaultcloud/react-native-pinvault` | both of the places above |
 | Flutter | `flutter pub add pinvault_cloud` | both of the places above |

@@ -50,12 +50,19 @@ herkese açık ve şifresiz bir dosya yükleyin, güvenlik dosyasını üretirke
 
 1. `android/app/src/main/assets/` klasörünü açın ve `pinvault_security.json` dosyasını içine koyun.
 2. [`SampleConfig.kt`](android/app/src/main/java/com/pinvaultcloud/sample/SampleConfig.kt) içindeki
-   `REQUEST_URL` değerine pinlediğiniz adresi yazın.
+   `REQUEST_URL` değerine pinlediğiniz adresi yazın. Kasa dosyasını denemek için
+   dosyanın adını da `VAULT_FILE` değerine yazın; bu değer boşken uygulama kasa bölümünü göstermez.
 3. `android` klasörünü Android Studio'da açıp çalıştırın, ya da:
 
 ```bash
 cd android
 ./gradlew installDebug
+```
+
+Bu komut bağlı bütün telefon ve emülatörlere kurar. Yalnızca birine kurmak için adını `adb devices` listesinden alın:
+
+```bash
+ANDROID_SERIAL=emulator-5554 ./gradlew installDebug
 ```
 
 </details>
@@ -65,10 +72,21 @@ cd android
 
 1. `pinvault_security.json` dosyasını `ios/PinVaultSample/` içine koyun. Xcode dosyayı uygulamaya kendisi ekler.
 2. [`SampleConfig.swift`](ios/PinVaultSample/SampleConfig.swift) içindeki `requestURL` değerine pinlediğiniz
-   adresi yazın.
+   adresi yazın. Kasa dosyasını denemek için
+   dosyanın adını da `vaultFile` değerine yazın; bu değer boşken uygulama kasa bölümünü göstermez.
 3. [`Info.plist`](ios/Info.plist) içindeki `YOUR-SERVER.pinvaultcloud.com` yerine, güvenlik dosyasındaki
    `url` değerinin sunucu adını yazın.
 4. `ios/PinVaultSample.xcodeproj` dosyasını açın, Signing & Capabilities altında takımınızı seçip çalıştırın.
+
+Simülatör için komut satırından da derleyebilirsiniz. Simülatörünüzün adını `xcrun simctl list devices available` gösterir:
+
+```bash
+cd ios
+xcodebuild -project PinVaultSample.xcodeproj -scheme PinVaultSample -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build build
+```
+
+İmzalamayı simülatörde de açık bırakın, "Sign to Run Locally" yeter. `CODE_SIGNING_ALLOWED=NO` ile derlenen uygulamanın
+Keychain'i olmaz ve PinVault başlamaz (hata -34018).
 
 </details>
 
@@ -78,7 +96,8 @@ cd android
 1. `pinvault_security.json` dosyasını hem `react-native/android/app/src/main/assets/` (klasörü siz açın) hem de
    `react-native/ios/PinVaultSample/` içine koyun. Dosya yerinde değilse iOS derlemesi durur.
 2. [`SampleConfig.ts`](react-native/SampleConfig.ts) içine güvenlik dosyasındaki `id` ve `url` değerlerini
-   kopyalayın, `requestUrl` değerini yazın.
+   kopyalayın, `requestUrl` değerini yazın. Kasa dosyasını denemek için
+   dosyanın adını da `vaultFile` değerine yazın; bu değer boşken uygulama kasa bölümünü göstermez.
 3. iOS için [`Info.plist`](react-native/ios/PinVaultSample/Info.plist) içindeki
    `YOUR-SERVER.pinvaultcloud.com` değerini de değiştirin.
 
@@ -94,6 +113,17 @@ iOS için:
 cd react-native/ios && pod install && cd .. && npm run ios
 ```
 
+React Native, `pod install` komutunun doğrudan çağrılmasının eskidiğini yazar; komut çalışmaya devam eder.
+
+Android derlemesi JDK 17, Android SDK 37 (build tools 37.0.0) ve NDK 27.1.12297006 ister; lisanslarını kabul ettiyseniz
+son üçünü Gradle kendisi indirir. Birden çok cihaz bağlıysa ya da 8081 portunu başka bir program kullanıyorsa:
+
+```bash
+npm start -- --port 8099
+npm run android -- --port 8099 --device emulator-5554
+npm run ios -- --port 8099 --simulator "iPhone 18 Pro"
+```
+
 </details>
 
 <details>
@@ -102,14 +132,18 @@ cd react-native/ios && pod install && cd .. && npm run ios
 1. `pinvault_security.json` dosyasını hem `flutter/android/app/src/main/assets/` (klasörü siz açın) hem de
    `flutter/ios/Runner/` içine koyun. Dosya yerinde değilse iOS derlemesi durur.
 2. [`sample_config.dart`](flutter/lib/sample_config.dart) içine güvenlik dosyasındaki `id` ve `url`
-   değerlerini kopyalayın, `requestUrl` değerini yazın.
+   değerlerini kopyalayın, `requestUrl` değerini yazın. Kasa dosyasını denemek için
+   dosyanın adını da `vaultFile` değerine yazın; bu değer boşken uygulama kasa bölümünü göstermez.
 3. iOS için [`Info.plist`](flutter/ios/Runner/Info.plist) içindeki `YOUR-SERVER.pinvaultcloud.com` değerini
-   de değiştirin.
+   de değiştirin. Gerçek iPhone için `flutter/ios/Runner.xcworkspace` dosyasını Xcode'da bir kez açıp Signing &
+   Capabilities altında takımınızı seçin.
 
 ```bash
 cd flutter
 flutter run
 ```
+
+Birden çok cihaz bağlıysa `flutter devices` listesinden birini seçin: `flutter run -d emulator-5554`.
 
 </details>
 
@@ -168,7 +202,7 @@ değiştirebilirsiniz. Sizin dosyanızda başka alanlar da olabilir, örneğin k
 
 | Platform | Ekleyin | Güvenlik dosyasının yeri |
 |---|---|---|
-| Android | `implementation("com.pinvaultcloud:pinvault:3.1.0")` | `app/src/main/assets/` |
+| Android | `implementation("com.pinvaultcloud:pinvault:3.2.0")` | `app/src/main/assets/` |
 | iOS | Swift paketi `https://github.com/pinvaultcloud/PinVault` | uygulama hedefi (target) |
 | React Native | `npm install @pinvaultcloud/react-native-pinvault` | yukarıdaki iki yer |
 | Flutter | `flutter pub add pinvault_cloud` | yukarıdaki iki yer |

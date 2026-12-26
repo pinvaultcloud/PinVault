@@ -8,8 +8,8 @@ parts the samples leave out. A coding agent can do this work with your server's 
 
 | Platform | Add |
 |---|---|
-| Android | `implementation("com.pinvaultcloud:pinvault:3.1.0")` |
-| iOS | Swift package `https://github.com/pinvaultcloud/PinVault`, version 3.1.0 or later |
+| Android | `implementation("com.pinvaultcloud:pinvault:3.2.0")` |
+| iOS | Swift package `https://github.com/pinvaultcloud/PinVault`, version 3.2.0 or later |
 | React Native | `npm install @pinvaultcloud/react-native-pinvault`, then `pod install` |
 | Flutter | `flutter pub add pinvault_cloud` |
 
@@ -163,13 +163,85 @@ final text = await PinVault.loadFile('prices.json');
 Public files can be downloaded by anyone who knows your server's address. For anything else, choose an access
 rule and encryption in the panel.
 
+### Files that open with the screen lock
+
+With the encryption **Opens with the screen lock** (`USER_AUTH`), your server locks the file to the phone's own key.
+The file stays locked on the phone, and its content appears only after the user passes the screen lock: PIN, pattern,
+password or fingerprint.
+
+What it needs:
+
+- **A real Android phone.** The phone has to prove that its key was made in secure hardware. An emulator cannot, and the
+  download fails with `403 attestation_invalid`, also in an environment of the type Test. iPhones cannot receive such a
+  file on PinVault Cloud yet.
+- **A screen lock on the phone.** Without one nothing is stored, and the download fails with "needs a screen lock".
+  Send the user to the phone's security settings.
+- **Your app named in the panel.** Your server gives the file only to your app: enter its package name and the SHA-256
+  of its signing certificate in the environment's **Settings**. A debug build is signed with another key, so add that
+  one too while you test.
+
+`fetchFile` downloads the file as usual and asks the user nothing. `loadFileAsString` does not open it and returns
+null: use `unlockFile`, which shows the phone's own prompt.
+
+**Android**
+
+The prompt needs a `FragmentActivity`. `AppCompatActivity` is one; the `ComponentActivity` of a new Compose project is
+not, so let your activity extend `FragmentActivity`. `show` and `showError` are yours.
+
+```kotlin
+import com.pinvaultcloud.pinvault.PinVault
+import com.pinvaultcloud.pinvault.model.VaultFileResult
+import com.pinvaultcloud.pinvault.model.VaultFileUnlockPrompt
+import com.pinvaultcloud.pinvault.model.VaultFileUnlockResult
+
+lifecycleScope.launch {   // in the activity
+    val fetched = PinVault.fetchFile("statement.json")
+    if (fetched is VaultFileResult.Failed) return@launch showError(fetched.reason)  // no screen lock, an emulator, no network
+
+    val prompt = VaultFileUnlockPrompt(title = "Open your statement")
+    when (val result = PinVault.unlockFile(this@MainActivity, "statement.json", prompt)) {
+        is VaultFileUnlockResult.Unlocked -> show(result.bytes.decodeToString())
+        is VaultFileUnlockResult.Cancelled -> Unit                  // the user closed the prompt
+        is VaultFileUnlockResult.Failed -> showError(result.reason)
+        else -> PinVault.fetchFile("statement.json")                // no copy that opens: download it, then ask again
+    }
+}
+```
+
+**React Native**
+
+```ts
+const result = await PinVault.unlockFile('statement.json', { title: 'Open your statement' });
+if (result.type === 'unlocked') show(result.content);
+```
+
+**Flutter**
+
+Let `MainActivity` extend `FlutterFragmentActivity` instead of `FlutterActivity`.
+
+```dart
+final result = await PinVault.unlockFile(
+  'statement.json',
+  const VaultFileUnlockPrompt(title: 'Open your statement'),
+);
+if (result is VaultFileUnlocked) show(result.content);
+```
+
+In React Native and Flutter, name the file in the start with `encryption` and `userAuth` too, as they stand in the
+security file.
+
 ## Client certificates (mTLS)
 
 With mTLS your server also checks the phone: only enrolled devices connect. Each phone makes its own key, which
 never leaves it, and trades a one-time token for a certificate.
 
-1. In the panel, generate the security file with the mTLS environment as well. It is marked optional, because a
-   new phone has no certificate yet.
+**Test this on a real Android phone.** A PinVault Cloud server gives a certificate only to a phone that proves its key
+was made in secure hardware. An emulator cannot, and gets `ATTESTATION_FAILED`, in an environment of the type Test too.
+iPhones cannot enroll on PinVault Cloud yet.
+
+1. In the panel, open **Add to your app** and generate the security file with two environments: one without client
+   certificates, such as `default-tls`, and the mTLS one. Tick **optional** for the mTLS environment: a new phone has no
+   certificate yet, and a start that requires one fails with "Client certificate required".
 2. In the panel, pick the mTLS environment and open **Settings**, then **Client certificates** under it. Under
    **Enrollment token**, give a client ID and press **Generate token**. The token is shown once and works once.
 3. Give the token to that phone while the app runs: from your backend after sign-in, or as a QR code. Never
@@ -177,23 +249,37 @@ never leaves it, and trades a one-time token for a certificate.
 
 **Android**
 
+`enrollForResult` is a `suspend` function: call it from a coroutine, after PinVault has started. It makes a key in the
+phone's hardware and asks your server, so keep it off the main thread. `askToReopen`, `showCode` and `showError` are yours.
+
 ```kotlin
-when (val result = PinVault.enrollForResult(context, token)) {
-    is ClientCertEnrollmentResult.Enrolled -> restartWithMtls()
-    is ClientCertEnrollmentResult.Pending -> showCode(result.verificationCode)  // an administrator approves it
-    is ClientCertEnrollmentResult.Refused -> showError(result.reason.name)
-    is ClientCertEnrollmentResult.Failed -> showError(result.message)
+import com.pinvaultcloud.pinvault.PinVault
+import com.pinvaultcloud.pinvault.model.ClientCertEnrollmentResult
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+lifecycleScope.launch {   // androidx.lifecycle:lifecycle-runtime-ktx, or a scope of your own
+    val result = withContext(Dispatchers.IO) { PinVault.enrollForResult(applicationContext, token) }
+    when (result) {
+        is ClientCertEnrollmentResult.Enrolled -> askToReopen()
+        is ClientCertEnrollmentResult.Pending -> showCode(result.verificationCode)  // an administrator approves it
+        is ClientCertEnrollmentResult.Refused -> showError(result.reason.name)
+        is ClientCertEnrollmentResult.Failed -> showError(result.message)
+    }
 }
 ```
 
-From the next start on, include the mTLS block when the phone is enrolled:
+PinVault starts once per process, with the environments you named then. The mTLS environment therefore joins at the next
+start of the app: ask your user to close and open it. In `Application.onCreate`, include it when the phone is enrolled:
 
 ```kotlin
 val options = SecurityFileOptions.Builder().updateIntervalHours(4)
-if (PinVault.isEnrolled(context)) options.includeOptional("default-mtls")
+if (PinVault.isEnrolled(this)) options.includeOptional("default-mtls")
+PinVault.init(this, options.build()) { result -> /* as under Start */ }
 ```
 
-**iOS**
+**iOS** (for when iPhones can enroll; the calls are the same)
 
 ```swift
 let result = await PinVault.shared.enrollForResult(token: token)
@@ -206,6 +292,32 @@ let options = SecurityFileOptions(includeOptional: mtls, updateIntervalHours: 4)
 
 React Native and Flutter have the same call, `PinVault.enrollForResult(token)`, and `PinVault.isEnrolled()`. Add
 the mTLS block's `id` and `url` to `configApis` once the phone is enrolled.
+
+**Which environment your addresses go in.** The app uses the addresses of the first environment in the file, here
+`default-tls`. A request to an address that is only in the mTLS environment is refused with "No pin entry for hostname".
+Add every address your app connects to in the first environment.
+
+**Vault files of the mTLS environment.** With SDK 3.1.0 or older, do not put a vault file of an optional environment in
+the security file: the app does not start until that environment is started too. A later SDK starts, and the file waits
+for its environment.
+
+**After you revoke a phone.** The phone keeps its old certificate, so `isEnrolled` stays true and `enrollForResult`
+answers that it is already enrolled. To let the phone in again, remove the old certificate first, then enroll with a new
+token from the panel:
+
+```kotlin
+withContext(Dispatchers.IO) {
+    PinVault.unenroll(applicationContext)
+    PinVault.enrollForResult(applicationContext, newToken)
+}
+```
+
+```swift
+PinVault.shared.unenroll()
+let result = await PinVault.shared.enrollForResult(token: newToken)
+```
+
+In React Native and Flutter: `await PinVault.unenroll()`, then `await PinVault.enrollForResult(newToken)`.
 
 ## Device checks
 
@@ -257,7 +369,7 @@ account's settings, and give the app the number of the Google Cloud project link
 
 | Platform | Where |
 |---|---|
-| Android | the code below, with `implementation("com.pinvaultcloud:pinvault-play-integrity:3.1.0")` |
+| Android | the code below, with `implementation("com.pinvaultcloud:pinvault-play-integrity:3.2.0")` |
 | React Native, Flutter | `pinvault.playIntegrityProjectNumber=123456789012` in `android/gradle.properties` |
 
 ```kotlin
@@ -267,12 +379,33 @@ val options = SecurityFileOptions.Builder()
     .build()
 ```
 
+## What your app has to do itself
+
+PinVault is a library: your screens, your manifest and your releases stay yours.
+
+| | Do |
+|---|---|
+| A screen shows an unlocked vault file | Keep it out of screenshots and the recent-apps picture: `FLAG_SECURE` on Android, a cover view in the background on iOS |
+| People paste an enrollment token | Take it off the clipboard afterwards; prefer the QR code or your own sign-in answer |
+| Your Android app has backup rules of its own (`tools:replace`) | Copy the `<exclude>` lines of PinVault's `pinvault_backup_rules.xml` and `pinvault_data_extraction_rules.xml` into yours |
+| An old version of your app must stop being used | That is not `forceUpdate` (the pin list): refuse it in your backend, or list your released versions in the panel's device checks |
+
 ## When it does not start
 
 | You see | Do |
 |---|---|
 | The security file is not in the app | Check the place in the table above and build again |
 | iOS: error `-1200` or `-9802` for your server | The host in `Info.plist` is not the one in the security file's `url` |
+| React Native, Flutter on Android: `signaturePublicKey is required` | `pinvault_security.json` is not in `android/app/src/main/assets/`. Put it there and build again |
+| `Config must contain at least one pin entry` | Your server answered, but the environment has no address yet. Add one under **Protected addresses** |
+| `Client certificate required` | The mTLS environment is not marked optional in the file, or was included before the phone enrolled: see [Client certificates](#client-certificates-mtls) |
+| `No pin entry for hostname` | The address is not in the first environment of the security file. Add it there |
+| `is optional and not started` | A vault file belongs to the mTLS environment: see [Client certificates](#client-certificates-mtls) |
+| A revoked phone answers "already enrolled" | Call `unenroll` first, then enroll with a new token: see [Client certificates](#client-certificates-mtls) |
+| Enrollment refused with `ATTESTATION_FAILED` | The phone could not prove a hardware key. Emulators cannot: use a real Android phone |
+| `attestation_invalid` for a vault file | The file opens with the screen lock, and the phone could not prove a hardware key or your app is not named in the panel: see [Files that open with the screen lock](#files-that-open-with-the-screen-lock) |
+| `needs a screen lock` | The phone has no PIN, pattern or password. The user sets one, then the app downloads the file again |
+| `HTTP 403` from `updateNow` | On an mTLS environment: the phone's certificate was revoked. See [After you revoke a phone](#client-certificates-mtls) |
 | A value differs from the security file | Copy `id` and `url` from the file again (React Native, Flutter) |
 | A certificate or signature is refused | The file is from another server, or out of date. Generate it again |
-| iOS simulator: a Keychain error | The app must be signed. "Sign to Run Locally" is enough |
+| iOS simulator: a Keychain error (-34018) | The app must be signed. "Sign to Run Locally" is enough; do not build with `CODE_SIGNING_ALLOWED=NO` |

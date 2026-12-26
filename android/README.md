@@ -3,7 +3,7 @@
 A small app in Kotlin that starts PinVault, sends a pinned request, checks for a newer pin list and reads a file from
 your vault. The calls are in [`app/src/main/java/com/pinvaultcloud/sample`](app/src/main/java/com/pinvaultcloud/sample).
 
-**Needs:** Android Studio, JDK 17, and a phone or emulator with Android 7.0 (API 24) or later.
+**Needs:** Android Studio, JDK 17, Android SDK 35, and a phone or emulator with Android 7.0 (API 24) or later.
 
 ## Run it
 
@@ -13,11 +13,18 @@ security file. The file belongs to your server and your app, so this repository 
 
 1. Create `app/src/main/assets/` and put `pinvault_security.json` in it.
 2. Set `REQUEST_URL` in [`SampleConfig.kt`](app/src/main/java/com/pinvaultcloud/sample/SampleConfig.kt)
-   to the address you pinned.
+   to the address you pinned. For the vault file, write its name in `VAULT_FILE` as well: while it is empty, the app does
+   not show the vault part.
 3. Open this folder in Android Studio and run it, or:
 
 ```bash
 ./gradlew installDebug
+```
+
+This installs on every phone and emulator that is connected. For one of them, take its name from `adb devices`:
+
+```bash
+ANDROID_SERIAL=emulator-5554 ./gradlew installDebug
 ```
 
 ## Next
