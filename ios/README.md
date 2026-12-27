@@ -34,6 +34,6 @@ them.
 
 ## Next
 
-- [Which networking libraries are pinned](../GUIDE.md#which-networking-libraries-are-pinned)
-- [Use PinVault in your own app](../GUIDE.md)
-- [When it does not start](../GUIDE.md#when-it-does-not-start)
+- [PinVault in your own iOS app](../docs/ios.md)
+- [Which networking libraries are pinned](../docs/ios.md#networking-libraries)
+- [When something does not work](../docs/ios.md#when-something-does-not-work)

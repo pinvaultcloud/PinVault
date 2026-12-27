@@ -44,5 +44,5 @@ npm run ios -- --port 8099 --simulator "iPhone 18 Pro"
 
 ## Next
 
-- [Use PinVault in your own app](../GUIDE.md)
-- [When it does not start](../GUIDE.md#when-it-does-not-start)
+- [PinVault in your own React Native app](../docs/react-native.md)
+- [When something does not work](../docs/react-native.md#when-something-does-not-work)

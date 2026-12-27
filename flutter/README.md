@@ -27,5 +27,5 @@ With more than one device connected, pick one from `flutter devices`: `flutter r
 
 ## Next
 
-- [Use PinVault in your own app](../GUIDE.md)
-- [When it does not start](../GUIDE.md#when-it-does-not-start)
+- [PinVault in your own Flutter app](../docs/flutter.md)
+- [When something does not work](../docs/flutter.md#when-something-does-not-work)

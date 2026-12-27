@@ -15,7 +15,8 @@
 the server keys you listed. When a certificate changes, you update the list in your panel instead of shipping a new
 version of the app.
 
-This repository has four working apps, one for each platform, and the [guide](GUIDE.md) to the library.
+This repository has four working apps, one for each platform, and the [guide](GUIDE.md) to the library, with
+a page for each platform.
 
 ## How it works
 
@@ -50,7 +51,8 @@ The [samples](#samples) are made with newer tools, so some of them ask for more.
 | [Backend](backend#readme) | JavaScript | Node.js 20 or later, no packages |
 
 The four apps have the same screen: it starts PinVault, sends a request to an address you pinned, asks the server for
-a newer list, and reads a file from your vault. The backend sample checks that a request comes from your own app.
+a newer list, and reads a file from your vault. The backend sample checks that a request comes from your own app, and gets
+the tokens your app needs from your PinVault server.
 
 ## Quick start
 
@@ -59,7 +61,8 @@ a newer list, and reads a file from your vault. The backend sample checks that a
 You need a PinVault Cloud server ([sign up](https://pinvaultcloud.com/signup)). In its panel:
 
 1. Open **Protected addresses** and pin the address your app talks to.
-2. Open **Add to your app**. Under **App file**, press **Generate and download**.
+2. Open **Add to your app**. Under **App file**, press **Generate and download**. A new server first asks you for an offline
+   backup key there: [why](docs/android.md#security-file).
 
 You now have `pinvault_security.json`. It tells the app where your server is and which keys to trust.
 
@@ -110,7 +113,7 @@ new release. Your file can have more fields, for example for vault files or devi
 | React Native | `npm install @pinvaultcloud/react-native-pinvault` | both of the places above |
 | Flutter | `flutter pub add pinvault_cloud` | both of the places above |
 
-On iOS your server's host name also goes into `Info.plist`: see [Install](GUIDE.md#install).
+On iOS your server's host name also goes into `Info.plist`: see [iOS](docs/ios.md#security-file).
 
 ### 3. Start PinVault
 
@@ -225,12 +228,22 @@ then **Server activity** has the full record of what each agent read and when.
 
 ## Documentation
 
+Each platform has a page of its own, from the installation to the error messages:
+
+| Page | What it covers |
+|---|---|
+| [Android](docs/android.md) | Kotlin: OkHttp, Retrofit, Ktor, Coil, Glide, Apollo, Volley |
+| [iOS](docs/ios.md) | Swift: `URLSession`, Alamofire, Kingfisher |
+| [React Native](docs/react-native.md) | TypeScript, for Android and iOS: `fetch`, axios, Expo |
+| [Flutter](docs/flutter.md) | Dart, for Android and iOS: Dio, `package:http` |
+| [Your backend](docs/backend.md) | Where the tokens come from: a vault file's access token, an enrollment token, and what changes when two people approve |
+
+The four platform pages have the same parts:
+
 | Topic | What it covers |
 |---|---|
-| [Install](GUIDE.md#install) and [start](GUIDE.md#start) | Every platform, step by step |
-| [Pinned requests](GUIDE.md#pinned-requests) | The calls, and using your own HTTP client |
-| [Networking libraries](GUIDE.md#which-networking-libraries-are-pinned) | Retrofit, Ktor, Coil, Glide, Apollo, Volley, Alamofire, Kingfisher, axios, Dio: which are pinned and how |
-| [Vault files](GUIDE.md#vault-files) | Settings and files your app downloads |
+| [Pinned requests](GUIDE.md#pinned-requests) and [networking libraries](GUIDE.md#which-networking-libraries-are-pinned) | The calls, using your own HTTP client, and what is not pinned |
+| [Vault files](GUIDE.md#vault-files) | Settings and files your app downloads, for everybody, for one phone, or behind the screen lock |
 | [Client certificates](GUIDE.md#client-certificates-mtls) | mTLS: only enrolled phones connect |
 | [Device checks](GUIDE.md#device-checks) | Root, emulators, debuggers, repackaged apps |
 | [Protect your own API](GUIDE.md#protect-your-own-api) | Let your backend refuse a changed app |

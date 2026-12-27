@@ -15,7 +15,7 @@
 listeye yazdığınız sunucu anahtarlarını kabul eder. Sertifika değiştiğinde yeni uygulama sürümü çıkarmak yerine listeyi
 panelinizden güncellersiniz.
 
-Bu depoda her platform için çalışan bir uygulama ve kütüphanenin [rehberi](GUIDE.md) var.
+Bu depoda her platform için çalışan bir uygulama ve kütüphanenin, her platforma ayrı sayfası olan [rehberi](GUIDE.md) var.
 
 ## Nasıl çalışır
 
@@ -51,7 +51,8 @@ Kütüphanenin kendi uygulamanızda istedikleri:
 | [Backend](backend) | JavaScript | Node.js 20 veya üstü, ek paket gerekmez |
 
 Dört uygulamanın da ekranı aynı: PinVault'u başlatır, pinlediğiniz bir adrese istek gönderir, sunucuda daha yeni liste var
-mı diye sorar ve kasanızdan bir dosya okur. Backend örneği, isteğin gerçekten sizin uygulamanızdan geldiğini denetler.
+mı diye sorar ve kasanızdan bir dosya okur. Backend örneği, isteğin gerçekten sizin uygulamanızdan geldiğini
+denetler ve uygulamanıza gereken token'ları PinVault sunucunuzdan alır.
 
 ### Bir örneği çalıştırın
 
@@ -167,7 +168,8 @@ Birden çok cihaz bağlıysa `flutter devices` listesinden birini seçin: `flutt
 Bir PinVault Cloud sunucunuz olmalı ([üye olun](https://pinvaultcloud.com/signup)). Panelinizde:
 
 1. **Korunan adresler**'i açın ve uygulamanızın bağlandığı adresi pinleyin.
-2. **Uygulamaya ekle**'yi açın. **Uygulama dosyası** altında **Dosyayı üret ve indir**'e basın.
+2. **Uygulamaya ekle**'yi açın. **Uygulama dosyası** altında **Dosyayı üret ve indir**'e basın. Yeni bir sunucu orada önce
+   çevrimdışı bir yedek anahtar ister: [nedeni](docs/android.md#security-file) (İngilizce).
 
 Elinizde artık `pinvault_security.json` var. Bu dosya uygulamaya sunucunuzun yerini ve hangi anahtarlara güveneceğini
 söyler.
@@ -220,7 +222,7 @@ değiştirebilirsiniz. Sizin dosyanızda başka alanlar da olabilir, örneğin k
 | React Native | `npm install @pinvaultcloud/react-native-pinvault` | yukarıdaki iki yer |
 | Flutter | `flutter pub add pinvault_cloud` | yukarıdaki iki yer |
 
-iOS'ta sunucunuzun adı `Info.plist` içine de yazılır: [Install](GUIDE.md#install) (İngilizce).
+iOS'ta sunucunuzun adı `Info.plist` içine de yazılır: [iOS](docs/ios.md#security-file) (İngilizce).
 
 ### 3. PinVault'u başlatın
 
@@ -338,12 +340,22 @@ zaman okuduğunu panelinizde **Sunucu ayarları**'nın altındaki
 
 Rehber İngilizcedir.
 
+Her platformun, kurulumdan hata mesajlarına kadar kendi sayfası var:
+
+| Sayfa | İçinde ne var |
+|---|---|
+| [Android](docs/android.md) | Kotlin: OkHttp, Retrofit, Ktor, Coil, Glide, Apollo, Volley |
+| [iOS](docs/ios.md) | Swift: `URLSession`, Alamofire, Kingfisher |
+| [React Native](docs/react-native.md) | TypeScript, Android ve iOS için: `fetch`, axios, Expo |
+| [Flutter](docs/flutter.md) | Dart, Android ve iOS için: Dio, `package:http` |
+| [Backend'iniz](docs/backend.md) | Token'lar nereden alınır: kasa dosyasının erişim token'ı, kayıt token'ı ve iki kişi onaylıyorsa ne değişir |
+
+Dört platform sayfasında aynı bölümler var:
+
 | Konu | İçinde ne var |
 |---|---|
-| [Kurulum](GUIDE.md#install) ve [başlatma](GUIDE.md#start) | Her platform için adım adım |
-| [Pinli istekler](GUIDE.md#pinned-requests) | Çağrılar ve kendi HTTP istemciniz |
-| [Ağ kütüphaneleri](GUIDE.md#which-networking-libraries-are-pinned) | Retrofit, Ktor, Coil, Glide, Apollo, Volley, Alamofire, Kingfisher, axios, Dio: hangisi pinli, nasıl bağlanır |
-| [Kasa dosyaları](GUIDE.md#vault-files) | Uygulamanızın indirdiği ayarlar ve dosyalar |
+| [Pinli istekler](GUIDE.md#pinned-requests) ve [ağ kütüphaneleri](GUIDE.md#which-networking-libraries-are-pinned) | Çağrılar, kendi HTTP istemciniz ve nelerin pinli olmadığı |
+| [Kasa dosyaları](GUIDE.md#vault-files) | Uygulamanızın indirdiği ayarlar ve dosyalar: herkese açık, tek telefona özel ya da ekran kilidinin arkasında |
 | [İstemci sertifikaları](GUIDE.md#client-certificates-mtls) | mTLS: yalnızca kayıtlı telefonlar bağlanır |
 | [Cihaz denetimleri](GUIDE.md#device-checks) | Root, emülatör, hata ayıklayıcı, yeniden paketlenmiş uygulama |
 | [Kendi API'nizi koruyun](GUIDE.md#protect-your-own-api) | Backend'iniz değiştirilmiş uygulamayı reddetsin |
