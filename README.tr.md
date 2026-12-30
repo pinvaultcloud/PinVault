@@ -217,7 +217,7 @@ değiştirebilirsiniz. Sizin dosyanızda başka alanlar da olabilir, örneğin k
 
 | Platform | Ekleyin | Güvenlik dosyasının yeri |
 |---|---|---|
-| Android | `implementation("com.pinvaultcloud:pinvault:3.2.0")` | `app/src/main/assets/` |
+| Android | `implementation("com.pinvaultcloud:pinvault:3.3.0")` | `app/src/main/assets/` |
 | iOS | Swift paketi `https://github.com/pinvaultcloud/PinVault` | uygulama hedefi (target) |
 | React Native | `npm install @pinvaultcloud/react-native-pinvault` | yukarıdaki iki yer |
 | Flutter | `flutter pub add pinvault_cloud` | yukarıdaki iki yer |

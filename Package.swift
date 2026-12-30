@@ -12,8 +12,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "PinVault",
-            url: "https://github.com/pinvaultcloud/PinVault/releases/download/v3.2.0/PinVault.xcframework.zip",
-            checksum: "6024fcfe4233fe23bfa40f41f42ab7f916782bfa1dc3bbadd11d71489312d3eb"
+            url: "https://github.com/pinvaultcloud/PinVault/releases/download/v3.3.0/PinVault.xcframework.zip",
+            checksum: "a6402a3b005cd6eed4c7f088daae4b3c8b097026d4249db837bb72e1c527e535"
         )
     ]
 )

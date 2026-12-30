@@ -19,8 +19,8 @@ The rest of this page says what each part is for and where it is on your platfor
 
 | Platform | Add |
 |---|---|
-| [Android](docs/android.md#install) | `implementation("com.pinvaultcloud:pinvault:3.2.0")` |
-| [iOS](docs/ios.md#install) | Swift package `https://github.com/pinvaultcloud/PinVault`, version 3.2.0 or later |
+| [Android](docs/android.md#install) | `implementation("com.pinvaultcloud:pinvault:3.3.0")` |
+| [iOS](docs/ios.md#install) | Swift package `https://github.com/pinvaultcloud/PinVault`, version 3.3.0 or later |
 | [React Native](docs/react-native.md#install) | `npm install @pinvaultcloud/react-native-pinvault`, then `pod install` |
 | [Flutter](docs/flutter.md#install) | `flutter pub add pinvault_cloud` |
 

@@ -23,7 +23,7 @@ android {
 }
 
 dependencies {
-    implementation("com.pinvaultcloud:pinvault:3.2.0")
+    implementation("com.pinvaultcloud:pinvault:3.3.0")
 
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-scalars:2.11.0")

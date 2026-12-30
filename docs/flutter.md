@@ -25,7 +25,7 @@ In the code, `showError`, `show`, `log` and the like are yours. Replace `YOUR-SE
 ```yaml
 # pubspec.yaml
 dependencies:
-  pinvault_cloud: ^3.2.0
+  pinvault_cloud: ^3.3.0
 ```
 
 Or run `flutter pub add pinvault_cloud`. The package needs Flutter 3.44 or later, Android 7.0 (API 24) and iOS 15. It
@@ -182,6 +182,27 @@ and the phone still has the old list, the library fetches the new list and sends
 
 <!-- /same -->
 
+### Certificates of your own authority
+
+<!-- same:own-roots -->
+
+Servers inside a company often have a certificate of the company's own certificate authority. Pins work with such a
+certificate as with any other, and need no root certificate.
+
+Your app needs the authority's root certificate for an address in the field **Hosts the phone's own CAs must vouch for too**, in
+**Add to your app**. A phone does not know your authority by itself, so requests to that address are refused until your app
+brings the root. Paste it under **Your organisation's root certificates** when you generate the security file. It needs version
+3.3.0 of the library: an app with an older one does not start with such a file.
+
+The root is part of your app from then on. To change it, first release your app with the old root and the new one, then move
+your servers.
+
+<!-- /same -->
+
+On iPhone the system checks such a certificate as well and does not know your authority, also when a pin is all you ask for.
+Every address that has one needs an entry of its own in `Info.plist`, like the one for your PinVault server under
+[Security file](#security-file). We have not tried this on a real iPhone yet, so try it on yours before you rely on it.
+
 ### Networking libraries
 
 PinVault checks the requests that go through `PinVault.fetch` and `PinVaultWebSocket`. Dart's own networking is **not**
@@ -275,6 +296,36 @@ final text = await PinVault.loadFile('prices.json'); // the copy on the phone, a
 To let the periodic update download a file too, add `updateWithPins: true` to its entry. With
 `encoding: ContentEncoding.base64` you get the bytes. When there is nothing to read, `await PinVault.fileStatus('prices.json')`
 says why.
+
+### Settings with defaults of your own
+
+<!-- same:vault-settings -->
+
+When a vault file is a JSON file with settings, `vaultConfig` reads single values out of it. You name a value by its path,
+with dots between the names, and give your app's own defaults: they count while nothing is stored yet, and for a value that is
+missing or of another type. It reads the copy on the phone and asks no server, so download the file first with `fetchFile`.
+The file has to be named in your security file: for a name that is not there you always get your defaults. The same goes for a
+file that opens with the screen lock. `vaultConfig` needs version 3.3.0 of the library.
+
+<!-- /same -->
+
+```dart
+final settings = PinVault.vaultConfig('settings.json', defaults: {
+  'checkout': {'enabled': false, 'retries': 3},
+});
+final now = await settings.snapshot();
+if (now.getBoolean('checkout.enabled')) showCheckout(retries: now.getInt('checkout.retries'));
+```
+
+<!-- same:vault-settings-rule -->
+
+Take one snapshot for values that belong together: they then come from one version of the file. `source` in it says whether they
+came from the file or why your defaults were read. One thing is not covered by defaults: a stored copy whose signature is not
+right. Then `snapshot` ends with an error, until `fetchFile` has brought a good copy.
+
+<!-- /same -->
+
+The error is `VaultConfigIntegrityException`. The other readers are `getString`, `getStringList`, `getDouble` and `getLong`.
 
 ### A file with an access token
 
@@ -597,12 +648,13 @@ The phone keeps its old certificate, so `isEnrolled` stays true and enrolling an
 the phone in again:
 
 1. Remove the old certificate in the app, as below.
-2. Enroll with a new token. The old client id stays revoked, so press **Forget identity** on it first or use another one. The
-   [example for your backend](backend.md#an-enrollment-token) always gives a phone the same client id: with it, press
-   **Forget identity**.
+2. Press **Forget identity** on the old client id, which stays revoked until then, and enroll with a new token for the same
+   client id. The [example for your backend](backend.md#an-enrollment-token) always gives a phone the same one.
 3. Get a new access token for each of its vault files.
-4. In each environment without client certificates, open its **Devices** page, open the phone under **Attested devices** and
-   forget its key. The phone has a new key now, and until you do this it gets no `PinVault-Token` there.
+
+Your server then knows the phone's new key in every environment. If you enroll it with another client id instead, it gets no
+`PinVault-Token` in an environment without client certificates until you open that environment's **Devices** page, open the
+phone under **Attested devices** and forget its key.
 
 <!-- /same -->
 
@@ -663,8 +715,8 @@ gets a client certificate, a file behind the screen lock and, in an environment 
 `PinVault-Token`. It is the app you named in your account. An environment can have a list of its own: open its **Settings**,
 and under **Android app** choose **An app for this environment only**.
 
-An iPhone app is known by its bundle id, and only from your account: add the bundle id to **Package names** in your account's
-settings, unless it is the same as your Android package name. A bundle id with a hyphen cannot be entered there yet.
+An iPhone app is known by its bundle id, and only from your account: enter it under **iPhone app** in your account's settings,
+unless it is the same as your Android package name. It needs no signing certificate.
 
 Before you save a list for one environment:
 
@@ -722,12 +774,9 @@ Production then rejects a phone that sends none, and a phone Google does not tru
 Rejected from then on: older versions of your app, copies that are not the version Google Play gives out, and phones without
 Google Play. With the type Pilot or Test a missing verdict only warns, so you can look there first.
 
-**An app that starts two environments** sends Google's verdict to the first one only. Give the other one a type that only
-warns when the verdict is missing, or it rejects your users' phones.
-
-Google answers 10,000 requests a day for one app. The library asks at every new start of the app, and every six hours while it
-runs, so count the starts of your app, not its users. If there are more in a day, ask Google for a higher limit in the Play
-Console before you enter the keys.
+Google answers 10,000 requests a day for one app. The library asks once in six hours, for each environment your app starts,
+so count up to four a day for every phone that is in use and every environment. A phone your server refuses asks once more each
+time your app starts. If there are more in a day, ask Google for a higher limit in the Play Console before you enter the keys.
 
 <!-- /same -->
 
@@ -750,6 +799,19 @@ final subscription = PinVault.addConnectionListener((event) {
 ```
 
 Send what you want to keep to your own monitoring.
+
+### When PinVault itself has trouble
+
+<!-- same:diagnostics -->
+
+On some phones the phone's own key storage does not work, or the app is ended in the middle of PinVault's start. PinVault tells
+that to your app and sends it to nobody.
+
+<!-- /same -->
+
+In Flutter you hear of it from `start`: the result is `InitResultFailed`, with a `reason`. Hand that text to the crash
+reports you already use, with the version of your app and of the library, and send it along when you ask us for help. The
+listener that names each trouble with a code of its own is only in the libraries for native Android and iOS.
 
 ## What your app has to do itself
 
@@ -783,15 +845,18 @@ PinVault is a library: your screens, your project files and your releases stay y
 | `Client certificate required` | The mTLS environment is not marked optional in the file, or was started before the phone enrolled: see [Client certificates](#client-certificates) |
 | A certificate or signature is refused | The file is from another server, or out of date. Generate it again |
 | It cannot reach the server | The first start needs a connection. Let the user try again |
+| `PinVault was not started: the last 2 starts on this device ended in the middle of the set-up` | The app was ended twice while PinVault started. It waits five minutes before the next try, so that your app opens. Offer a button that calls `reset()` and starts again; do not do that by yourself in a loop |
 
 <!-- /same -->
+
+In Flutter a second `start` in the same run of the app ends that wait of five minutes too: do not repeat a failed `start` by yourself.
 
 And on Flutter:
 
 | You see | Do |
 |---|---|
 | A value differs from the security file | Copy `id` and `url` from the file again |
-| iOS: error `-1200` or `-9802` for your server | The host in `Info.plist` is not the one in the security file's `url` |
+| iOS: error `-1200` or `-9802` for your server | The host in `Info.plist` is not the one in the security file's `url`, or an address with a certificate of [your own authority](#certificates-of-your-own-authority) has no entry there |
 | iOS simulator: a Keychain error (`-34018`) | The app must be signed. "Sign to Run Locally" is enough; do not build with `CODE_SIGNING_ALLOWED=NO` |
 
 ### A request is refused

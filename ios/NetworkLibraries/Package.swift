@@ -13,7 +13,7 @@ let package = Package(
         .library(name: "PinVaultKingfisher", targets: ["PinVaultKingfisher"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/pinvaultcloud/PinVault", from: "3.2.0"),
+        .package(url: "https://github.com/pinvaultcloud/PinVault", from: "3.3.0"),
         .package(url: "https://github.com/Alamofire/Alamofire.git", from: "5.10.0"),
         .package(url: "https://github.com/onevcat/Kingfisher.git", from: "8.0.0"),
     ],
