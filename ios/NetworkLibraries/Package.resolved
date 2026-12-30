@@ -1,5 +1,5 @@
 {
-  "originHash" : "470a6b7c4273f1ba0588ce97a8b7c2e6df4bf99287a1b7f7c3845b4d0f5612b3",
+  "originHash" : "bb2f1b98279eca447f433d758aab9ca456019c20a589291724bf451d92c64a4a",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pinvaultcloud/PinVault",
       "state" : {
-        "revision" : "ee54d73f0a58cad1e8623e38424ca77839f69ef7",
-        "version" : "3.2.0"
+        "revision" : "d77b4ea646adaa80ed722cf7e9e71d78b5236c68",
+        "version" : "3.3.0"
       }
     }
   ],
